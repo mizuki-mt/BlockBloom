@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "BlockBloom",
+  "stage_id": "S02",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "57ff76e9611af61e6bb4c15b02abd54be9dd12ed08e0c5afba6a3aeaafffc522",
+  "framework_version": "1.0.0-rc.1",
+  "generated_at": "2026-12-06T12:49:10.328523+00:00",
+  "decision": "blocked",
+  "checks": [
+    {
+      "check_id": "S02-C1",
+      "required": true,
+      "status": "passed",
+      "evidence_id": "blockbloom-s02-c1-review-001",
+      "approval_id": null,
+      "reason": "passed"
+    },
+    {
+      "check_id": "S02-C2",
+      "required": true,
+      "status": "passed",
+      "evidence_id": "blockbloom-s02-c2-review-001",
+      "approval_id": null,
+      "reason": "passed"
+    }
+  ],
+  "approval_status": "pending",
+  "approval_ids": [
+    "blockbloom-plan-001"
+  ],
+  "reasons": [
+    "stage approval missing, stale or rejected"
+  ]
+}

@@ -1,4 +1,22 @@
 {
   "schema_version": 1,
-  "completed_stages": []
+  "completed_stages": [
+    {
+      "completion_id": "1c8ae1249b3a4d6d82f068ca75fdb677",
+      "stage_id": "S01",
+      "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+      "snapshot_id": "57ff76e9611af61e6bb4c15b02abd54be9dd12ed08e0c5afba6a3aeaafffc522",
+      "framework_version": "1.0.0-rc.1",
+      "evidence_ids": [
+        "blockbloom-s01-c1-review-001",
+        "blockbloom-s01-c2-review-001"
+      ],
+      "approval_ids": [
+        "blockbloom-plan-001",
+        "blockbloom-s01-stage-001"
+      ],
+      "completed_at": "2026-12-06T12:47:49.158159+00:00",
+      "decision": "ready"
+    }
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s01-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S01",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "57ff76e9611af61e6bb4c15b02abd54be9dd12ed08e0c5afba6a3aeaafffc522",
+  "evidence_ids": [
+    "blockbloom-s01-c1-review-001",
+    "blockbloom-s01-c2-review-001"
+  ],
+  "decision": "approved",
+  "human_reference": "Block BloomのS01レビュー結果を提示した会話の利用者返信「S01の工程完了を承認します」",
+  "reason": "提示した対象スナップショットとS01のレビュー証拠2件に対し、企画・目的設定の工程完了を明示承認。",
+  "conditions": "追加条件の提示なし。",
+  "created_at": "2026-12-06T21:47:47.485638+09:00"
+}
