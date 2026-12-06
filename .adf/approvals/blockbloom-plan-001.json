@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-plan-001",
+  "project_id": "BlockBloom",
+  "kind": "plan",
+  "target_id": "BlockBloom",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": null,
+  "evidence_ids": [],
+  "decision": "approved",
+  "human_reference": "Block Bloomの開発計画を提示した会話の利用者返信「承認します。pushしてください。」",
+  "reason": "提示した初版の範囲と対象外、実機の対象、標準運用と委任を含む開発計画への明示的な承認。",
+  "conditions": "追加条件の提示なし。工程承認、検証による免除、mainへの統合・タグ・公開は各手順で判断する。",
+  "created_at": "2026-12-06T21:36:07+09:00"
+}

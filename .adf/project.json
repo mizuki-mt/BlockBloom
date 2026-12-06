@@ -143,7 +143,7 @@
     {
       "id": "S01-C1",
       "stage_id": "S01",
-      "criterion": "目的・対象利用者・利用場面が明確。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "READMEとSPECの企画を照合し、PC・スマホで遊ぶ1人用パズルの利用者、利用場面、配置・消去とビルド構築の価値、およびADF試験の目的をレビュー記録に示す。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -156,7 +156,7 @@
     {
       "id": "S01-C2",
       "stage_id": "S01",
-      "criterion": "成功条件と開発の制約が定義されている。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "SPECの10ステージ、5キャラ、通常30能力、PC・スマホ、静的配布を成功条件として確認し、個人開発・公開リポジトリ・サーバーレスの制約と未確定事項をレビュー記録に示す。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -169,7 +169,7 @@
     {
       "id": "S02-C1",
       "stage_id": "S02",
-      "criterion": "機能・非機能要件、対象外、完成条件が識別可能。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "SPECのF-001〜015とN-001〜007を受入条件、T-01〜18、初版の対象外・完成条件と突き合わせ、確定事項と後続工程で判断する事項をレビュー記録に示す。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -182,7 +182,7 @@
     {
       "id": "S02-C2",
       "stage_id": "S02",
-      "criterion": "工程・検証方法・適用条件・承認範囲を定義し計画を承認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "ROADMAP、QUALITY、TEST_PLAN、project.jsonの工程・26チェック・対象環境・変更範囲・委任を照合し、対象計画に対する実際の人間承認を確認してレビュー記録に示す。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -195,7 +195,7 @@
     {
       "id": "S03-C1",
       "stage_id": "S03",
-      "criterion": "重要な技術リスクと検証条件を特定。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "解法保証・救済と終了判定、PC/スマホ入力、保存復元、静的配布、Windows回帰の制約を洗い出し、境界入力、機器、計測方法、判定と代替案を試作前にレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -208,20 +208,23 @@
     {
       "id": "S03-C2",
       "stage_id": "S03",
-      "criterion": "必要な技術試作で結果・制約・失敗時の代替案を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "固定seedで探索手順を再生し、解なし・探索上限・特殊盤面、入力座標、破損保存とサブパスを技術試作で検証する。実測環境、制約、再現条件と対策をDECISIONS/TEST_PLANに記録し、ログを添える。",
+      "method": "command",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
       "waivable": false,
-      "argv": [],
-      "cwd": null,
-      "timeout_seconds": null
+      "argv": [
+        "node",
+        "Prototypes/feasibility/verify.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 180
     },
     {
       "id": "S04-C1",
       "stage_id": "S04",
-      "criterion": "主要利用場面を確認できる試作または同等の検証を用意。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "1キャラ・2ステージの試作で配置、同時消去、得点、報酬選択、能力の効果までをたどり、起動手順・試作版・確認結果をレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -234,7 +237,7 @@
     {
       "id": "S04-C2",
       "stage_id": "S04",
-      "criterion": "利用価値・操作性・継続または方向転換の判断を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "PCとスマホの実機で試作を遊び、入力、盤面の読みやすさ、報酬で戦略が変わるかを確認する。操作条件、所見、継続・修正判断と評価者を記録する。",
       "method": "manual",
       "required": true,
       "applicability": "applicable",
@@ -247,7 +250,7 @@
     {
       "id": "S05-C1",
       "stage_id": "S05",
-      "criterion": "設計が要件を満たし責務・依存・制約を説明できる。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "ARCHITECTUREで純粋なルール・乱数・探索、Canvas/DOMと入力、保存、コンテンツデータを分離し、依存方向、状態遷移と要件対応をレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -260,7 +263,7 @@
     {
       "id": "S05-C2",
       "stage_id": "S05",
-      "criterion": "要件ごとの検証方法・主要な失敗モード・設計判断を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "配置・消去・得点・クリア・救済・敗北の判定順、能力の同時発動、探索上限時、旧版/破損保存、素材と計測値の判断を設計記録とT番号に対応づけてレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -273,7 +276,7 @@
     {
       "id": "S06-C1",
       "stage_id": "S06",
-      "criterion": "必須検証の手順、合格条件、環境、証拠を定義。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "依存固定、各コマンドの前提・判定・ログ、ブラウザと実機の対象、入力fixture、再実行と配布物検査の手順をREADME・QUALITY・TEST_PLANでレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -286,33 +289,41 @@
     {
       "id": "S06-C2",
       "stage_id": "S06",
-      "criterion": "選定した検証ツールで意図的な成功例と失敗例を確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "Vitest、Playwright、型検査、ビルド、ADFの検証で意図した成功、失敗、起動不能を区別できることを確認し、期待終了コードと実測ログを保存する。",
+      "method": "command",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
       "waivable": false,
-      "argv": [],
-      "cwd": null,
-      "timeout_seconds": null
+      "argv": [
+        "node",
+        "Tools/verify.mjs",
+        "harness"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 300
     },
     {
       "id": "S07-C1",
       "stage_id": "S07",
-      "criterion": "計画対象の機能の受入条件を満たす。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "F-001〜015の配置・探索・進行・能力・保存・入力とビルドの自動受入（T-01〜12、T-14、T-16の自動部分）を実行し、全必須ケースの成功を記録する。",
+      "method": "command",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
       "waivable": false,
-      "argv": [],
-      "cwd": null,
-      "timeout_seconds": null
+      "argv": [
+        "node",
+        "Tools/verify.mjs",
+        "feature"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600
     },
     {
       "id": "S07-C2",
       "stage_id": "S07",
-      "criterion": "変更範囲と影響を確認し必要な回帰検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "W03〜W05の基準コミット、許可パス、差分、変更した要件と関連回帰ログを照合する。範囲外の変更や根拠のない回帰省略があればレビューを止める。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -325,7 +336,7 @@
     {
       "id": "S07-C3",
       "stage_id": "S07",
-      "criterion": "未実装・未確認・例外を明示し記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "ROADMAPの実装状況を要件IDと突き合わせ、未実装・未確認・既知の不具合・人間判断待ちの有無をレビュー記録に明記する。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -338,20 +349,24 @@
     {
       "id": "S08-C1",
       "stage_id": "S08",
-      "criterion": "主要な利用シナリオと機能間連携を検証。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "ブラウザE2Eで10ステージ攻略、敗北・再挑戦、中断再開、特殊選択、難易度・コンテンツ解放を確認し、失敗時のログ・トレースを保存する。",
+      "method": "command",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
       "waivable": false,
-      "argv": [],
-      "cwd": null,
-      "timeout_seconds": null
+      "argv": [
+        "node",
+        "Tools/verify.mjs",
+        "integration"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600
     },
     {
       "id": "S08-C2",
       "stage_id": "S08",
-      "criterion": "操作性・視覚品質など該当する人間評価を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "承認済み素材とUI、操作感、爽快感、難易度、複数ビルドを対象PC/スマホで評価し、T-12/13/17の端末・操作・観察・修正判断を人間が記録する。",
       "method": "manual",
       "required": true,
       "applicability": "applicable",
@@ -364,7 +379,7 @@
     {
       "id": "S08-C3",
       "stage_id": "S08",
-      "criterion": "不具合と変更影響に応じた回帰検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "S08の不具合一覧から修正前後の再現、変更範囲、関連テストと全体回帰結果を照合し、残る影響をレビュー記録に示す。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -377,21 +392,25 @@
     {
       "id": "S09-C1",
       "stage_id": "S09",
-      "criterion": "最新候補で必須回帰・正常系・異常系を確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "同一の固定候補で型検査、Vitest、Playwright、静的ビルド、配布サブパスの正常・異常・境界を一括確認し、候補ID付きの最終ログを保存する。",
+      "method": "command",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
       "waivable": false,
-      "argv": [],
-      "cwd": null,
-      "timeout_seconds": null
+      "argv": [
+        "node",
+        "Tools/verify.mjs",
+        "release"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 1200
     },
     {
       "id": "S09-C2",
       "stage_id": "S09",
-      "criterion": "適用される性能・耐久・環境別検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
-      "method": "review",
+      "criterion": "同一候補で承認済みの探索・入力・描画・耐久条件を測定し、実機マトリクスで操作・復帰・保存を再確認する。機器、手順、負荷、実測値と人間の確認を記録する。",
+      "method": "manual",
       "required": true,
       "applicability": "applicable",
       "applicability_reason": null,
@@ -403,7 +422,7 @@
     {
       "id": "S09-C3",
       "stage_id": "S09",
-      "criterion": "残課題と明示的な例外を区別し完成条件と照合。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "SPEC/QUALITYの完成条件ごとに同一候補の自動・実機・レビュー証拠を照合し、残課題、未確認、正式承認された例外を区別して記録する。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -416,7 +435,7 @@
     {
       "id": "S10-C1",
       "stage_id": "S10",
-      "criterion": "完成候補の版・変更履歴・起動方法・既知の問題を確定。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "候補の版、変更履歴、起動・ビルド、対応環境、既知の問題がS09の検証対象と一致することをレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -429,7 +448,7 @@
     {
       "id": "S10-C2",
       "stage_id": "S10",
-      "criterion": "最終検証と候補の整合性、配布対象・機密・不要ファイルを確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "S09の候補ID・検証証拠と予定配布物を照合し、/BlockBloom/からの起動、素材・依存の利用条件、機密や不要データが混入していないことをレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -442,7 +461,7 @@
     {
       "id": "S10-C3",
       "stage_id": "S10",
-      "criterion": "人間が完成または条件付き完成を承認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "人間が固定候補とS09の証拠を確認し、完成・条件付き完成・保留を理由とともに判断する。完成承認とmain統合・タグ・公開の判断は個別に記録する。",
       "method": "manual",
       "required": true,
       "applicability": "applicable",
@@ -455,7 +474,7 @@
     {
       "id": "S11-C1",
       "stage_id": "S11",
-      "criterion": "成果・Keep・Problem・Try・未確認事項を整理。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "RETROSPECTIVEで完成状況、KPT、回帰と手戻り、Windowsでの残制約、実測した作業時間と未計測項目をレビューする。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -468,7 +487,7 @@
     {
       "id": "S11-C2",
       "stage_id": "S11",
-      "criterion": "共通化候補・適用範囲・根拠・共有可否を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "criterion": "T-18の引継ぎ結果から共通化候補、根拠、適用範囲、共有に含められる情報をレビューし、人間による外部共有判断につなげる。",
       "method": "review",
       "required": true,
       "applicability": "applicable",
@@ -492,6 +511,113 @@
     "Docs/CHANGELOG.md",
     "Docs/RETROSPECTIVE.md"
   ],
-  "delegations": [],
-  "approved_plan_id": null
+  "delegations": [
+    {
+      "stage_ids": [
+        "S03",
+        "S04"
+      ],
+      "level": "L2",
+      "allowed_paths": [
+        "Prototypes",
+        "Docs/DECISIONS.md",
+        "Docs/ROADMAP.md",
+        "Docs/TEST_PLAN.md",
+        "Docs/QUALITY.md"
+      ],
+      "allowed_operations": [
+        "ローカルの技術試作・実測、結果と対策の記録"
+      ],
+      "excluded_operations": [
+        "製品コードへの組み込み",
+        "仕様と品質閾値の確定",
+        "人間の実機評価の代行",
+        "公開"
+      ],
+      "stop_conditions": [
+        "セットの解法未保証",
+        "入力・保存・静的配布の実現性が不明",
+        "範囲外への変更が必要"
+      ],
+      "review_point": "S03とS04の各結果を提示し、人間判断を記録する",
+      "end_condition": "S04の終了判断または試作方針の変更時"
+    },
+    {
+      "stage_ids": [
+        "S06",
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "level": "L5",
+      "allowed_paths": [
+        "Tests",
+        "Tools",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        ".gitignore",
+        ".github/workflows/ci.yml",
+        ".adf/evidence",
+        ".adf/reports",
+        "Docs/ROADMAP.md",
+        "Docs/TEST_PLAN.md"
+      ],
+      "allowed_operations": [
+        "承認済み検証基盤の整備、定型テスト・ビルド・差分確認、実測結果の記録"
+      ],
+      "excluded_operations": [
+        "基準の緩和",
+        "承認・完了履歴の手動編集",
+        "依存の無断変更",
+        "S09候補固定後の対象ファイル編集",
+        "外部公開"
+      ],
+      "stop_conditions": [
+        "必須検証が不合格・実行不能",
+        "許可範囲外の差分",
+        "機密情報の混入"
+      ],
+      "review_point": "各工程の終了前に差分と証拠を提示する",
+      "end_condition": "S09の終了判断または対象計画が変更された時"
+    },
+    {
+      "stage_ids": [
+        "S07",
+        "S08"
+      ],
+      "level": "L3",
+      "allowed_paths": [
+        "src",
+        "public",
+        "index.html",
+        "Tests",
+        "Tools",
+        "Docs/ROADMAP.md",
+        "Docs/DECISIONS.md"
+      ],
+      "allowed_operations": [
+        "承認済み仕様の実装・修正、使用を承認された素材の組み込み、自己検証"
+      ],
+      "excluded_operations": [
+        "ゲームルールやスコープの変更",
+        "保存互換性の破壊",
+        "未承認素材の組み込み",
+        "依存の無断変更",
+        "フレームワークの更新",
+        "mainへの統合と公開"
+      ],
+      "stop_conditions": [
+        "品質条件の未達",
+        "仕様や重要設計の変更が必要",
+        "既存変更との競合"
+      ],
+      "review_point": "W03/W04/W05の区切りで結果を提示し、S07とS08の終了判断を得る",
+      "end_condition": "S08の終了判断または承認範囲を逸脱する変更が必要になった時"
+    }
+  ],
+  "approved_plan_id": "blockbloom-plan-001"
 }
