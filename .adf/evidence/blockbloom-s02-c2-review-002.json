@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s02-c2-review-002",
+  "project_id": "BlockBloom",
+  "stage_id": "S02",
+  "check_id": "S02-C2",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "391252045654a89ba3332f98e5ff75c97ed37d39faf2b24600f6ebd9e49ebf82",
+  "check_definition_hash": "74d99cfc7b345bf5f2e644fcebf4977212d06c23240403f0eb62d42739e70518",
+  "framework_version": "1.0.0-rc.1",
+  "method": "review",
+  "status": "passed",
+  "environment": "Windows 26H2 26300.9974、Python 3.12.2、Git 2.44.0.windows.1、Codexによる文書レビュー",
+  "started_at": "2026-12-06T22:20:03.514272+09:00",
+  "ended_at": "2026-12-06T22:20:05.703493+09:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s02-c2-review-002.md",
+      "sha256": "70ba3c545c28e9ea5e558ebc05472b1e620e18dd6e00f4cc8c1546b84dfca7a7"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}

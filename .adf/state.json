@@ -17,6 +17,23 @@
       ],
       "completed_at": "2026-12-06T12:47:49.158159+00:00",
       "decision": "ready"
+    },
+    {
+      "completion_id": "3d02d581cf22489a96f4cbb9edf39f90",
+      "stage_id": "S02",
+      "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+      "snapshot_id": "391252045654a89ba3332f98e5ff75c97ed37d39faf2b24600f6ebd9e49ebf82",
+      "framework_version": "1.0.0-rc.1",
+      "evidence_ids": [
+        "blockbloom-s02-c1-review-002",
+        "blockbloom-s02-c2-review-002"
+      ],
+      "approval_ids": [
+        "blockbloom-plan-001",
+        "blockbloom-s02-stage-001"
+      ],
+      "completed_at": "2026-12-06T13:22:24.456042+00:00",
+      "decision": "ready"
     }
   ]
 }

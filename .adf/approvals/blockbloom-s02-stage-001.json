@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s02-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S02",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "391252045654a89ba3332f98e5ff75c97ed37d39faf2b24600f6ebd9e49ebf82",
+  "evidence_ids": [
+    "blockbloom-s02-c1-review-002",
+    "blockbloom-s02-c2-review-002"
+  ],
+  "decision": "approved",
+  "human_reference": "Block Bloomの最新設計S02レビュー結果を提示した会話の利用者返信「最新設計でのS02の工程完了を承認します」",
+  "reason": "最新設計に対応する対象とレビュー証拠2件に対するS02の工程完了の明示承認。",
+  "conditions": "追加条件の提示なし。設計の数値は試作・実測用の初期値とする。",
+  "created_at": "2026-12-06T22:22:21.321375+09:00"
+}
