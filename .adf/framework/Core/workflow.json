@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "kind": "workflow_blueprint",
+  "status": "approved_design",
+  "workflow_id": "standard",
+  "description": "標準11工程の雛形。実行可能なproject.jsonではない。検証手段・対象・適用条件・承認範囲をプロジェクトごとに具体化する。",
+  "stages": [
+    {
+      "id": "S01",
+      "title": "企画・目的設定",
+      "purpose": "利用者、課題、価値、完成の意味を定める",
+      "deliverables": [
+        "README.md",
+        "Docs/SPEC.md"
+      ],
+      "depends_on": [],
+      "approval_policy": "required",
+      "checks": [
+        {
+          "id": "S01-C1",
+          "criterion": "目的・対象利用者・利用場面が明確",
+          "required": true
+        },
+        {
+          "id": "S01-C2",
+          "criterion": "成功条件と開発の制約が定義されている",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "要件定義・開発計画",
+      "purpose": "必要な機能、対象外、品質、計画・委任範囲を決める",
+      "deliverables": [
+        "Docs/SPEC.md",
+        "Docs/ROADMAP.md",
+        "Docs/QUALITY.md"
+      ],
+      "depends_on": [
+        "S01"
+      ],
+      "approval_policy": "required",
+      "checks": [
+        {
+          "id": "S02-C1",
+          "criterion": "機能・非機能要件、対象外、完成条件が識別可能",
+          "required": true
+        },
+        {
+          "id": "S02-C2",
+          "criterion": "工程・検証方法・適用条件・承認範囲を定義し計画を承認",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "技術調査・技術検証",
+      "purpose": "不確実な技術・依存・実行環境を個別に確かめる",
+      "deliverables": [
+        "Docs/DECISIONS.md",
+        "Docs/TEST_PLAN.md",
+        "試作結果"
+      ],
+      "depends_on": [
+        "S02"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S03-C1",
+          "criterion": "重要な技術リスクと検証条件を特定",
+          "required": true
+        },
+        {
+          "id": "S03-C2",
+          "criterion": "必要な技術試作で結果・制約・失敗時の代替案を記録",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "プロトタイプ・利用価値検証",
+      "purpose": "最小の試作で利用価値と操作イメージを確認する",
+      "deliverables": [
+        "試作物",
+        "Docs/DECISIONS.md"
+      ],
+      "depends_on": [
+        "S03"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S04-C1",
+          "criterion": "主要利用場面を確認できる試作または同等の検証を用意",
+          "required": true
+        },
+        {
+          "id": "S04-C2",
+          "criterion": "利用価値・操作性・継続または方向転換の判断を記録",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "基本設計",
+      "purpose": "責務、データ、依存、変更影響、検証容易性を設計する",
+      "deliverables": [
+        "Docs/ARCHITECTURE.md",
+        "Docs/DECISIONS.md",
+        "Docs/TEST_PLAN.md"
+      ],
+      "depends_on": [
+        "S04"
+      ],
+      "approval_policy": "required",
+      "checks": [
+        {
+          "id": "S05-C1",
+          "criterion": "設計が要件を満たし責務・依存・制約を説明できる",
+          "required": true
+        },
+        {
+          "id": "S05-C2",
+          "criterion": "要件ごとの検証方法・主要な失敗モード・設計判断を記録",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "検証環境・品質管理基盤",
+      "purpose": "実装前に確認する仕組みを構築する",
+      "deliverables": [
+        "Docs/QUALITY.md",
+        "Docs/TEST_PLAN.md",
+        "Tests/・Tools/等の検証資産"
+      ],
+      "depends_on": [
+        "S05"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S06-C1",
+          "criterion": "必須検証の手順、合格条件、環境、証拠を定義",
+          "required": true
+        },
+        {
+          "id": "S06-C2",
+          "criterion": "選定した検証ツールで意図的な成功例と失敗例を確認",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "段階的な機能実装",
+      "purpose": "機能単位で実装・自己検証・修正・記録する",
+      "deliverables": [
+        "製品コード・素材",
+        "検証証拠",
+        "Docs/ROADMAP.md"
+      ],
+      "depends_on": [
+        "S06"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S07-C1",
+          "criterion": "計画対象の機能の受入条件を満たす",
+          "required": true
+        },
+        {
+          "id": "S07-C2",
+          "criterion": "変更範囲と影響を確認し必要な回帰検証を実施",
+          "required": true
+        },
+        {
+          "id": "S07-C3",
+          "criterion": "未実装・未確認・例外を明示し記録",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "統合・品質改善",
+      "purpose": "機能間の連携、利用品質、異常系を確認する",
+      "deliverables": [
+        "統合成果物",
+        "検証証拠",
+        "Docs/DECISIONS.md"
+      ],
+      "depends_on": [
+        "S07"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S08-C1",
+          "criterion": "主要な利用シナリオと機能間連携を検証",
+          "required": true
+        },
+        {
+          "id": "S08-C2",
+          "criterion": "操作性・視覚品質など該当する人間評価を記録",
+          "required": true
+        },
+        {
+          "id": "S08-C3",
+          "criterion": "不具合と変更影響に応じた回帰検証を実施",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "最終検証",
+      "purpose": "完成候補の全必須条件を最新対象で確認する",
+      "deliverables": [
+        "最終検証報告",
+        "Docs/TEST_PLAN.md"
+      ],
+      "depends_on": [
+        "S08"
+      ],
+      "approval_policy": "conditional",
+      "checks": [
+        {
+          "id": "S09-C1",
+          "criterion": "最新候補で必須回帰・正常系・異常系を確認",
+          "required": true
+        },
+        {
+          "id": "S09-C2",
+          "criterion": "適用される性能・耐久・環境別検証を実施",
+          "required": true
+        },
+        {
+          "id": "S09-C3",
+          "criterion": "残課題と明示的な例外を区別し完成条件と照合",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "完成判断・リリース",
+      "purpose": "人間が完成候補を承認し、再現可能な状態を残す",
+      "deliverables": [
+        "README.md",
+        "Docs/CHANGELOG.md",
+        "リリース記録"
+      ],
+      "depends_on": [
+        "S09"
+      ],
+      "approval_policy": "required",
+      "checks": [
+        {
+          "id": "S10-C1",
+          "criterion": "完成候補の版・変更履歴・起動方法・既知の問題を確定",
+          "required": true
+        },
+        {
+          "id": "S10-C2",
+          "criterion": "最終検証と候補の整合性、配布対象・機密・不要ファイルを確認",
+          "required": true
+        },
+        {
+          "id": "S10-C3",
+          "criterion": "人間が完成または条件付き完成を承認",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "振り返り・知見還元",
+      "purpose": "成果と反省点を整理し、次の開発に還元する",
+      "deliverables": [
+        "Docs/RETROSPECTIVE.md",
+        "共有候補"
+      ],
+      "depends_on": [
+        "S10"
+      ],
+      "approval_policy": "required",
+      "checks": [
+        {
+          "id": "S11-C1",
+          "criterion": "成果・Keep・Problem・Try・未確認事項を整理",
+          "required": true
+        },
+        {
+          "id": "S11-C2",
+          "criterion": "共通化候補・適用範囲・根拠・共有可否を記録",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

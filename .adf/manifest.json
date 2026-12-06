@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "framework_version": "1.0.0-rc.1",
+  "source_revision": "3368ae206b8240850c01a690822194bdd5312e3d",
+  "managed_files": [
+    {
+      "path": ".adf/framework/Core/AI_RULES.md",
+      "sha256": "52257eb02b2054914d8f83c49f2bde805c61dbd22ec51a67e7f25873c6ea26af"
+    },
+    {
+      "path": ".adf/framework/Core/APPROVAL.md",
+      "sha256": "923831e2d1b89364eccb9fd7299f78b2989678628e1af01a5a5f737ac4379f07"
+    },
+    {
+      "path": ".adf/framework/Core/DATA_CONTRACT.md",
+      "sha256": "af679549a1b65ed93f37e6ffeca6a6d328f042b529d74b4a889dc9dfb7ed3487"
+    },
+    {
+      "path": ".adf/framework/Core/GIT_RULES.md",
+      "sha256": "63c60d147ef619e3d52beb74e5d3809b6e9bf36df819ac67e7de0d3001740ae4"
+    },
+    {
+      "path": ".adf/framework/Core/PROJECT_GUIDE.md",
+      "sha256": "b3a5eb7ff5b5f50da41b106fdbe7443eaa3904a457a3b146637ecc2c3a11d596"
+    },
+    {
+      "path": ".adf/framework/Core/QUALITY.md",
+      "sha256": "99e37147d8eafecb7a16efde0bf3ec5d77b1ce7531834e76d6aedd103f568d03"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/approval.schema.json",
+      "sha256": "7e438aecf5bd13e70a7280ffe5087296bbd92d44d1d506c6a798d9fe0f82fc89"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/evidence.schema.json",
+      "sha256": "a82b0d30adfa4938ec342b534ee89c1f3c02c81751f3a933667681adf997d4c3"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/manifest.schema.json",
+      "sha256": "118e1db716809053643705a302b32f5fc7869092ae7a9018e193af6ca6f38ad7"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/project.schema.json",
+      "sha256": "64a382c80b60e7aa63adb49aaa526a0e2288ceeff7f32b88ace3c9503a4f3b93"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/report.schema.json",
+      "sha256": "cdb035b6f1860d0d9630a02dccd185f8750a5686fa2d7e45a3010c69b7e1c806"
+    },
+    {
+      "path": ".adf/framework/Core/Schemas/state.schema.json",
+      "sha256": "40a61edf47f93bd496cd3136b7b935b80c9288b293bb58816c1c50f9cfc7e166"
+    },
+    {
+      "path": ".adf/framework/Core/TESTING.md",
+      "sha256": "dddbe6cceff3653cfc8c9a8b43c4777766effac26c9dbe214356b02ab846db1f"
+    },
+    {
+      "path": ".adf/framework/Core/WORKFLOW.md",
+      "sha256": "5eacc4accedc391a2999c05620bba944c27408cb72b0a44d984820f330f6e2c4"
+    },
+    {
+      "path": ".adf/framework/Core/workflow.json",
+      "sha256": "6ac2c6400a76899d4c4affcec93d3a7472208ac9813648a92fd57ebfef395049"
+    },
+    {
+      "path": ".adf/framework/Tools/adf.py",
+      "sha256": "96b8c873dbc0a686b6390b3b60a52a91ffee1287cd500527047982bf0eb4bbb1"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/distribution.py",
+      "sha256": "565aca7bd7cc2a61139f4cc5fc3af0c81b885029785ff1a24095954144a333e4"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/gate.py",
+      "sha256": "4f35e8d06bdae6d708e22fe0dba2cf0e2d3e3a6fadaab558471acf0a0d4db7f3"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/project.py",
+      "sha256": "4e4b07a0c11900de47cd372d7b73da8408299ce333239dde1b814902df85e3ce"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/report.py",
+      "sha256": "f1329d666aa903a507dc97ae6984743733aaf4c90070fb598620a4b510b2cc55"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/update.py",
+      "sha256": "f23db9db03971889bdeb7578447e0524fb57fc8573e9ee792075dcaef8b01f63"
+    },
+    {
+      "path": ".adf/framework/Tools/adf_core/verification.py",
+      "sha256": "beeac3d06d54c4bdff68398b82485a469a9a7866e1452ccc9da8994abd1d2c3c"
+    }
+  ]
+}

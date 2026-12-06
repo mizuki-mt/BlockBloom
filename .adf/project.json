@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "project_id": "BlockBloom",
+  "project_name": "BlockBloom",
+  "profile": "standard",
+  "stages": [
+    {
+      "id": "S01",
+      "title": "企画・目的設定",
+      "depends_on": [],
+      "approval_required": true,
+      "check_ids": [
+        "S01-C1",
+        "S01-C2"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "要件定義・開発計画",
+      "depends_on": [
+        "S01"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S02-C1",
+        "S02-C2"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "技術調査・技術検証",
+      "depends_on": [
+        "S02"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S03-C1",
+        "S03-C2"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "プロトタイプ・利用価値検証",
+      "depends_on": [
+        "S03"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S04-C1",
+        "S04-C2"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "基本設計",
+      "depends_on": [
+        "S04"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S05-C1",
+        "S05-C2"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "検証環境・品質管理基盤",
+      "depends_on": [
+        "S05"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S06-C1",
+        "S06-C2"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "段階的な機能実装",
+      "depends_on": [
+        "S06"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S07-C1",
+        "S07-C2",
+        "S07-C3"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "統合・品質改善",
+      "depends_on": [
+        "S07"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S08-C1",
+        "S08-C2",
+        "S08-C3"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "最終検証",
+      "depends_on": [
+        "S08"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S09-C1",
+        "S09-C2",
+        "S09-C3"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "完成判断・リリース",
+      "depends_on": [
+        "S09"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S10-C1",
+        "S10-C2",
+        "S10-C3"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "振り返り・知見還元",
+      "depends_on": [
+        "S10"
+      ],
+      "approval_required": true,
+      "check_ids": [
+        "S11-C1",
+        "S11-C2"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "S01-C1",
+      "stage_id": "S01",
+      "criterion": "目的・対象利用者・利用場面が明確。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S01-C2",
+      "stage_id": "S01",
+      "criterion": "成功条件と開発の制約が定義されている。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S02-C1",
+      "stage_id": "S02",
+      "criterion": "機能・非機能要件、対象外、完成条件が識別可能。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S02-C2",
+      "stage_id": "S02",
+      "criterion": "工程・検証方法・適用条件・承認範囲を定義し計画を承認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S03-C1",
+      "stage_id": "S03",
+      "criterion": "重要な技術リスクと検証条件を特定。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S03-C2",
+      "stage_id": "S03",
+      "criterion": "必要な技術試作で結果・制約・失敗時の代替案を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S04-C1",
+      "stage_id": "S04",
+      "criterion": "主要利用場面を確認できる試作または同等の検証を用意。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S04-C2",
+      "stage_id": "S04",
+      "criterion": "利用価値・操作性・継続または方向転換の判断を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "manual",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S05-C1",
+      "stage_id": "S05",
+      "criterion": "設計が要件を満たし責務・依存・制約を説明できる。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S05-C2",
+      "stage_id": "S05",
+      "criterion": "要件ごとの検証方法・主要な失敗モード・設計判断を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S06-C1",
+      "stage_id": "S06",
+      "criterion": "必須検証の手順、合格条件、環境、証拠を定義。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S06-C2",
+      "stage_id": "S06",
+      "criterion": "選定した検証ツールで意図的な成功例と失敗例を確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S07-C1",
+      "stage_id": "S07",
+      "criterion": "計画対象の機能の受入条件を満たす。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S07-C2",
+      "stage_id": "S07",
+      "criterion": "変更範囲と影響を確認し必要な回帰検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S07-C3",
+      "stage_id": "S07",
+      "criterion": "未実装・未確認・例外を明示し記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S08-C1",
+      "stage_id": "S08",
+      "criterion": "主要な利用シナリオと機能間連携を検証。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S08-C2",
+      "stage_id": "S08",
+      "criterion": "操作性・視覚品質など該当する人間評価を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "manual",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S08-C3",
+      "stage_id": "S08",
+      "criterion": "不具合と変更影響に応じた回帰検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S09-C1",
+      "stage_id": "S09",
+      "criterion": "最新候補で必須回帰・正常系・異常系を確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S09-C2",
+      "stage_id": "S09",
+      "criterion": "適用される性能・耐久・環境別検証を実施。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S09-C3",
+      "stage_id": "S09",
+      "criterion": "残課題と明示的な例外を区別し完成条件と照合。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S10-C1",
+      "stage_id": "S10",
+      "criterion": "完成候補の版・変更履歴・起動方法・既知の問題を確定。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S10-C2",
+      "stage_id": "S10",
+      "criterion": "最終検証と候補の整合性、配布対象・機密・不要ファイルを確認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S10-C3",
+      "stage_id": "S10",
+      "criterion": "人間が完成または条件付き完成を承認。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "manual",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S11-C1",
+      "stage_id": "S11",
+      "criterion": "成果・Keep・Problem・Try・未確認事項を整理。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    },
+    {
+      "id": "S11-C2",
+      "stage_id": "S11",
+      "criterion": "共通化候補・適用範囲・根拠・共有可否を記録。具体的な対象・手順・期待結果・証拠を計画承認前に定義する。",
+      "method": "review",
+      "required": true,
+      "applicability": "applicable",
+      "applicability_reason": null,
+      "waivable": false,
+      "argv": [],
+      "cwd": null,
+      "timeout_seconds": null
+    }
+  ],
+  "required_documents": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "Docs/SPEC.md",
+    "Docs/ARCHITECTURE.md",
+    "Docs/ROADMAP.md",
+    "Docs/QUALITY.md",
+    "Docs/TEST_PLAN.md",
+    "Docs/DECISIONS.md",
+    "Docs/CHANGELOG.md",
+    "Docs/RETROSPECTIVE.md"
+  ],
+  "delegations": [],
+  "approved_plan_id": null
+}
