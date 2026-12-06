@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s03-c1-review-001",
+  "project_id": "BlockBloom",
+  "stage_id": "S03",
+  "check_id": "S03-C1",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "d82ec1c9450ec5d169ed0a8b0c513205744692727d4abdd0f171aa6f1ebe1503",
+  "check_definition_hash": "660ef1670833ce7c004687e7b6eb861f711eb5f3253f48c33776be5ba1638707",
+  "framework_version": "1.0.0-rc.1",
+  "method": "review",
+  "status": "passed",
+  "environment": "Windows 26H2、Node.js 20.11.1、Chrome 158、Codexによるレビュー",
+  "started_at": "2026-12-06T22:35:46.532768+09:00",
+  "ended_at": "2026-12-06T22:35:47.814258+09:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s03-c1-review-001.md",
+      "sha256": "adbca3979d8f6a8a0724d309042742c8991353510430c4560706aca776e3c97d"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}

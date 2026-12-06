@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s03-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S03",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "d82ec1c9450ec5d169ed0a8b0c513205744692727d4abdd0f171aa6f1ebe1503",
+  "evidence_ids": [
+    "blockbloom-s03-c1-review-001",
+    "f0714597f017445896328cb3d6308a23"
+  ],
+  "decision": "approved",
+  "human_reference": "Block BloomのS03技術検証結果を提示した会話の利用者返信「S03の工程完了を承認します」",
+  "reason": "提示したS03の対象スナップショットと技術検証証拠2件に対する工程完了の明示承認。",
+  "conditions": "追加条件の提示なし。",
+  "created_at": "2026-12-06T22:40:19.510156+09:00"
+}
