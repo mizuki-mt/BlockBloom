@@ -1,0 +1,81 @@
+{
+  "project": "Block Bloom",
+  "status": "approved character illustration candidates; not integrated or runtime tested",
+  "assets": [
+    {
+      "character_id": "CH01",
+      "name": "Mint",
+      "file": "characters/mint/fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "sha256": "03528db270cc35bbc2b60aa1d7b567541a55e032c1ebc7bf9d2726161a0a1f75",
+      "source": "ChatGPT image generation; approved pose revision in project conversation"
+    },
+    {
+      "character_id": "CH02",
+      "name": "Sol",
+      "file": "characters/sol/fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "sha256": "abad62a4934f2fb69832aaedef81869dad55b0d8aa4db38d105f384765938116",
+      "source": "ChatGPT image generation; approved pose revision in project conversation"
+    },
+    {
+      "character_id": "CH03",
+      "name": "Aqua",
+      "file": "characters/aqua/fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "sha256": "1589ce737b1f9a831cee7ee49faea04da6692414e57d1edd42124a9ff1ee80b0",
+      "source": "ChatGPT image generation; approved pose revision in project conversation"
+    },
+    {
+      "character_id": "CH04",
+      "name": "Iris",
+      "file": "characters/iris/fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "sha256": "04e46d23ac7b0392fb10787de6a93eea10cb4ec1a37c1849807e3914cd283a41",
+      "source": "ChatGPT image generation; approved pose revision in project conversation"
+    },
+    {
+      "character_id": "CH05",
+      "name": "Rose",
+      "file": "characters/rose/fullbody.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "sha256": "43f5053edf005242f26df3c29f17fd7b5d70ebcf377048f25f10262c14ced944",
+      "source": "ChatGPT image generation; approved pose revision in project conversation"
+    }
+  ]
+}
