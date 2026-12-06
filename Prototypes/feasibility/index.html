@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Bloom 技術試作</title>
+<link rel="stylesheet" href="./prototype.css">
+<main>
+  <h1>Block Bloom 技術試作</h1>
+  <p id="instruction">白いブロックを盤面にドラッグしてください。</p>
+  <canvas id="board" aria-label="8×8の検証用盤面"></canvas>
+  <button type="button" id="piece" aria-describedby="instruction" aria-label="仮ブロック">■</button>
+  <output id="status" aria-live="polite"></output>
+</main>
+<script type="module" src="./browser.mjs"></script>
+</html>
