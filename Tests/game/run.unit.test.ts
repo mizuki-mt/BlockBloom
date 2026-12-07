@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { shapes } from '../../src/content/shapes';
 import { stages } from '../../src/content/stages';
 import { placeOnBoard, type Cell } from '../../src/game/board';
-import { advance, nextRules, place, startRun, type Run } from '../../src/game/run';
+import { advance, nextRules, place, selectReward, startRun, type Run } from '../../src/game/run';
 import { generateSet, replayWitness } from '../../src/game/solver';
 
 const single = shapes[0];
@@ -31,7 +31,7 @@ describe('board and run', () => {
     expect(result.board).toEqual(empty());
     expect(board[4]).toBe(2);
     const update = place({ ...base(), board, combo: 4 }, 0, 0, 0);
-    expect(update.score).toBe(430);
+    expect(update.score).toBe(640);
     expect(update.combo).toBe(5);
   });
 
@@ -46,11 +46,11 @@ describe('board and run', () => {
   });
 
   test('prioritizes clear on the final hand and applies combo-stage scoring', () => {
-    const lastHand = { ...base(), goal: 310, board: cross(), rule: 'limited', handsLeft: 1 } as const;
-    expect(place(lastHand, 0, 0, 0).phase).toBe('stage-clear');
-    expect(place({ ...lastHand, goal: 311 }, 0, 0, 0).phase).toBe('lost');
+    const lastHand = { ...base(), goal: 460, board: cross(), rule: 'limited', handsLeft: 1 } as const;
+    expect(place(lastHand, 0, 0, 0).phase).toBe('reward');
+    expect(place({ ...lastHand, goal: 461 }, 0, 0, 0).phase).toBe('lost');
     const combo = place({ ...base(), board: cross(), combo: 1, rule: 'combo' }, 0, 0, 0);
-    expect(combo.score).toBe(280);
+    expect(combo.score).toBe(415);
   });
 
   test('distinguishes a blocked tray from one with a remaining legal move', () => {
@@ -63,6 +63,7 @@ describe('board and run', () => {
 
   test('advances all ten stages, offering routes and resetting stage state', () => {
     let run = startRun(5);
+    let total = 0;
     for (const [index, stage] of stages.entries()) {
       if (index > 0) {
         const rule = stage.rules.at(-1)!;
@@ -75,9 +76,11 @@ describe('board and run', () => {
         expect(run.board.filter(cell => cell === 2)).toHaveLength(index === 2 ? 4 : index === 4 ? 6 : 0);
       }
       run = place({ ...run, score: run.goal - 10, pieces: [single] }, 0, 0, 0);
-      expect(run.phase).toBe(index === 9 ? 'won' : 'stage-clear');
+      expect(run.phase).toBe(index === 9 ? 'won' : 'reward');
+      total += run.score;
+      if (run.phase === 'reward') run = selectReward(run, run.rewards[0]);
     }
-    expect(run.banked + run.score).toBe(stages.reduce((sum, stage) => sum + stage.goal, 0));
+    expect(run.banked + run.score).toBe(total);
   });
 
   test('uses up to the remaining hand count for a new set', () => {

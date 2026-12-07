@@ -1,7 +1,8 @@
+import { abilities, abilityDescription, abilityIds, type ActiveId } from '../content/abilities';
 import { ruleNames, stages } from '../content/stages';
 import type { Shape } from '../content/shapes';
 import { placeOnBoard } from '../game/board';
-import { advance, nextRules, place, startRun } from '../game/run';
+import { activeUses, advance, declineRescue, nextRules, place, previewActive, selectReward, startRun, useActive } from '../game/run';
 
 function get<T extends Element>(document: Document, selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -30,6 +31,13 @@ export function mount(document: Document) {
   const slots = get<HTMLElement>(document, '#slots');
   const status = get<HTMLElement>(document, '#status');
   const routes = get<HTMLElement>(document, '#routes');
+  const rewards = get<HTMLElement>(document, '#rewards');
+  const loadout = get<HTMLElement>(document, '#loadout');
+  const activeControls = get<HTMLElement>(document, '#active-controls');
+  const activePanel = get<HTMLElement>(document, '#active-target');
+  const confirm = get<HTMLButtonElement>(document, '#confirm-ability');
+  const cancel = get<HTMLButtonElement>(document, '#cancel-ability');
+  const instructions = get<HTMLElement>(document, '#active-instructions');
   const restart = get<HTMLButtonElement>(document, '#restart');
   const progress = get<HTMLProgressElement>(document, '#goal');
   const tray = get<HTMLElement>(document, '#tray');
@@ -41,6 +49,15 @@ export function mount(document: Document) {
   let state = startRun(randomSeed());
   let selected: number | null = null;
   let hover: number | null = null;
+  let activeMode: ActiveId | null = null;
+  let activeTarget: number | null = null;
+
+  function targetAbility(index: number) {
+    activeTarget = index;
+    render();
+    const buttons = activeMode === 'OP01' ? pieceButtons : cells;
+    buttons[index]?.focus({ preventScroll: true });
+  }
 
   const cells = Array.from({ length: 64 }, (_, index) => {
     const button = document.createElement('button');
@@ -52,6 +69,10 @@ export function mount(document: Document) {
       paint();
     });
     button.addEventListener('click', () => {
+      if (activeMode === 'SV02') {
+        targetAbility(index);
+        return;
+      }
       if (selected === null) return;
       const next = place(state, selected, index % 8, Math.floor(index / 8));
       if (next === state) {
@@ -61,7 +82,8 @@ export function mount(document: Document) {
       state = next;
       selected = null;
       render();
-      (routes.querySelector('button') ?? slots.querySelector('button:not(:disabled)') ?? restart).focus();
+      (rewards.querySelector('button') ?? routes.querySelector('button') ?? slots.querySelector('button:not(:disabled)') ??
+        activeControls.querySelector('button:not(:disabled)') ?? restart).focus();
     });
     board.append(button);
     return button;
@@ -77,6 +99,10 @@ export function mount(document: Document) {
     const button = document.createElement('button');
     button.type = 'button';
     button.addEventListener('click', event => {
+      if (activeMode === 'OP01') {
+        targetAbility(index);
+        return;
+      }
       selected = index;
       for (const [slot, element] of pieceButtons.entries()) {
         element.setAttribute('aria-pressed', String(slot === index));
@@ -104,6 +130,8 @@ export function mount(document: Document) {
     const x = hover === null ? -1 : hover % 8;
     const y = hover === null ? -1 : Math.floor(hover / 8);
     const forecast = piece ? placeOnBoard(state.board, piece, x, y) : null;
+    const target = activeMode === 'SV02' && activeTarget !== null ? previewActive(state, 'SV02', activeTarget) : null;
+    const removal = target?.kind === 'SV02' ? target.cells : [];
     const preview = new Set(piece && hover !== null ?
       piece.cells.filter(([dx, dy]) => x + dx < 8 && y + dy < 8)
         .map(([dx, dy]) => (y + dy) * 8 + x + dx) : []);
@@ -111,10 +139,10 @@ export function mount(document: Document) {
     for (const [index, value] of state.board.entries()) {
       const left = (index % 8) * cell + 1;
       const top = Math.floor(index / 8) * cell + 1;
-      ctx.fillStyle = forecast?.cleared.has(index) ? '#ead187' :
+      ctx.fillStyle = (forecast?.cleared.has(index) || removal.includes(index)) ? '#ead187' :
         preview.has(index) ? (forecast ? '#77bfa5' : '#b16d62') : ['#213d36', '#9edec0', '#875c43'][value];
       ctx.fillRect(left, top, cell - 2, cell - 2);
-      if (value === 2 || (preview.has(index) && !forecast)) {
+      if (value === 2 || removal.includes(index) || (preview.has(index) && !forecast)) {
         ctx.strokeStyle = '#fff1dd';
         ctx.beginPath();
         ctx.moveTo(left + cell * 0.25, top + cell * 0.25);
@@ -133,22 +161,87 @@ export function mount(document: Document) {
     combo.textContent = `コンボ ${state.combo}`;
     progress.max = state.goal;
     progress.value = Math.min(state.score, state.goal);
-    tray.hidden = state.phase !== 'playing';
+    tray.hidden = state.phase !== 'playing' && !(state.phase === 'rescue' && activeMode === 'OP01');
     for (const [index, button] of cells.entries()) {
       const cell = state.board[index];
-      button.disabled = state.phase !== 'playing';
+      button.disabled = activeMode === 'SV02' ? !previewActive(state, 'SV02', index) :
+        activeMode !== null || state.phase !== 'playing';
       button.dataset.cell = String(cell);
       button.setAttribute('aria-label',
         `${Math.floor(index / 8) + 1}行${index % 8 + 1}列、${['空き', '配置済み', '障害物'][cell]}`);
     }
     for (const [index, button] of pieceButtons.entries()) {
       const piece = state.pieces[index];
-      button.disabled = !piece || state.phase !== 'playing';
-      button.setAttribute('aria-pressed', 'false');
+      const isTarget = activeMode === 'OP01' && activeTarget === index;
+      const effect = isTarget ? previewActive(state, 'OP01', index) : null;
+      button.disabled = activeMode === 'OP01' ? !previewActive(state, 'OP01', index) :
+        activeMode !== null || !piece || state.phase !== 'playing';
+      button.setAttribute('aria-pressed', String(isTarget || selected === index));
       button.setAttribute('aria-label', piece ? `ピース ${index + 1}、${piece.cells.length}マス` : `枠 ${index + 1}、使用済み`);
-      button.replaceChildren(piece ? previewIcon(document, piece) : '使用済み');
+      const shown = effect?.kind === 'OP01' ? effect.shape : piece;
+      button.replaceChildren(shown ? previewIcon(document, shown) : '使用済み');
     }
+    loadout.replaceChildren();
+    for (const id of abilityIds) {
+      const level = state.levels[id];
+      if (!level) continue;
+      const item = document.createElement('li');
+      item.textContent = `${abilities[id].name} Lv.${level} · ${abilityDescription(id, level)}`;
+      loadout.append(item);
+    }
+
+    rewards.replaceChildren();
+    for (const id of state.rewards) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const level = (state.levels[id] ?? 0) + 1;
+      button.textContent = `${abilities[id].name} Lv.${level} · ${abilityDescription(id, level)}`;
+      button.addEventListener('click', () => {
+        state = selectReward(state, id);
+        render();
+        routes.querySelector('button')?.focus();
+      });
+      rewards.append(button);
+    }
+
+    activeControls.replaceChildren();
+    if (state.phase === 'playing' || state.phase === 'rescue') {
+      for (const id of ['OP01', 'SV02'] as const) {
+        if (!state.levels[id]) continue;
+        const button = document.createElement('button');
+        const uses = activeUses(state, id);
+        const available = id === 'OP01' ? state.pieces.some((_, index) => previewActive(state, id, index))
+          : state.board.some((_, index) => previewActive(state, id, index));
+        button.type = 'button';
+        button.dataset.active = id;
+        button.textContent = `${abilities[id].name} · 残り${uses}回`;
+        button.disabled = activeMode !== null || !available;
+        button.addEventListener('click', () => {
+          selected = hover = null;
+          activeMode = id;
+          render();
+          (id === 'OP01' ? pieceButtons : cells).find(element => !element.disabled)?.focus();
+        });
+        activeControls.append(button);
+      }
+    }
+    activePanel.hidden = activeMode === null;
+    confirm.disabled = activeMode === null || activeTarget === null || !previewActive(state, activeMode, activeTarget);
+    instructions.textContent = activeMode === 'OP01' ? 'ピースを選び、回転後の形を確認してください。'
+      : '消すブロックを選び、対象を確認してください。';
+
     routes.replaceChildren();
+    if (state.phase === 'rescue' && activeMode === null) {
+      const finish = document.createElement('button');
+      finish.type = 'button';
+      finish.textContent = '救済せず終了';
+      finish.addEventListener('click', () => {
+        state = declineRescue(state);
+        render();
+        restart.focus();
+      });
+      routes.append(finish);
+    }
     for (const rule of nextRules(state)) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -163,6 +256,8 @@ export function mount(document: Document) {
     }
     const total = (state.banked + state.score).toLocaleString('ja-JP');
     const messages = {
+      reward: 'ステージクリア。報酬を1つ選んでください。',
+      rescue: '置けるピースがありません。能力を使うか、ランを終了してください。',
       'stage-clear': 'ステージクリア。次のステージへ進めます。',
       won: `全ステージクリア。累計 ${total}点。`,
       lost: state.handsLeft === 0 ? `手数を使い切りました。累計 ${total}点。`
@@ -170,14 +265,28 @@ export function mount(document: Document) {
       unproved: '解法を確認できるセットを生成できませんでした。最初から再試行できます。',
     };
     status.textContent = state.phase === 'playing' ? (state.last ?
-      `配置 +${state.last.placedPoints} ／ ${state.last.lines}ライン消去 +${state.last.linePoints}` : '')
+      `配置 +${state.last.placedPoints} ／ ${state.last.lines}ライン消去 +${state.last.linePoints}${state.last.extra ? ` ／ 追加消去 ${state.last.extra}マス` : ''}` : '')
       : messages[state.phase];
     paint();
   }
 
+  confirm.addEventListener('click', () => {
+    if (activeMode === null || activeTarget === null) return;
+    state = useActive(state, activeMode, activeTarget);
+    activeMode = activeTarget = null;
+    render();
+    (slots.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? activeControls.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? restart).focus();
+  });
+  cancel.addEventListener('click', () => {
+    const mode = activeMode;
+    activeMode = activeTarget = null;
+    render();
+    activeControls.querySelector<HTMLButtonElement>(`[data-active="${mode}"]`)?.focus();
+  });
   restart.addEventListener('click', () => {
     state = startRun(randomSeed());
     selected = hover = null;
+    activeMode = activeTarget = null;
     render();
   });
   new ResizeObserver(paint).observe(canvas);

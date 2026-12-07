@@ -1,6 +1,7 @@
 import { shapes, type Group, type Move, type Shape } from '../content/shapes';
 import { occupancy, placeOnBoard, type Board } from './board';
 import { randomStream } from './random';
+import { chainBlast } from './abilities';
 
 const groups = ['small', 'medium', 'large'] as const;
 const single = shapes[0];
@@ -32,20 +33,20 @@ function weightedShape(legal: readonly Shape[], weights: Record<Group, number>, 
 
 export interface WitnessStep { shape: Shape; move: Move }
 
-export function replayWitness(board: Board, steps: readonly WitnessStep[]) {
+export function replayWitness(board: Board, steps: readonly WitnessStep[], chainLevel = 0) {
   let current = board;
   for (const { shape, move } of steps) {
     const placed = placeOnBoard(current, shape, move.x, move.y);
     if (!placed) return null;
-    current = placed.board;
+    current = chainBlast(placed.board, placed.lines, chainLevel).board;
   }
   return current;
 }
 
-export function generateSet(board: Board, count: number, stage: number, seed: number) {
+export function generateSet(board: Board, count: number, stage: number, seed: number, bonuses: { smallWeight?: number; chainLevel?: number } = {}) {
   const random = randomStream(seed);
   const initial = occupancy(board);
-  const weights = { small: stage <= 3 ? 30 : stage <= 7 ? 25 : 20, medium: 55,
+  const weights = { small: (stage <= 3 ? 30 : stage <= 7 ? 25 : 20) + (bonuses.smallWeight ?? 0), medium: 55,
     large: stage <= 3 ? 15 : stage <= 7 ? 20 : 25 };
 
   // Each generated step follows a legal move. Verify the witness separately
@@ -54,6 +55,7 @@ export function generateSet(board: Board, count: number, stage: number, seed: nu
     const fallback = attempt === 8;
     const steps: WitnessStep[] = [];
     let bits = initial;
+    let current = board;
     for (let slot = 0; slot < count; slot++) {
       const legal = (fallback ? [single] : shapes)
         .filter(shape => shape.moves.some(move => (bits & move.mask) === 0n));
@@ -62,9 +64,16 @@ export function generateSet(board: Board, count: number, stage: number, seed: nu
       const moves = shape.moves.filter(move => (bits & move.mask) === 0n);
       const move = fallback ? moves[0] : moves[Math.floor(random.next() * moves.length)];
       steps.push({ shape, move });
-      bits = clearLines(bits | move.mask);
+      if (bonuses.chainLevel) {
+        const placed = placeOnBoard(current, shape, move.x, move.y);
+        if (!placed) break;
+        current = chainBlast(placed.board, placed.lines, bonuses.chainLevel).board;
+        bits = occupancy(current);
+      } else {
+        bits = clearLines(bits | move.mask);
+      }
     }
-    if (steps.length === count && replayWitness(board, steps)) {
+    if (steps.length === count && replayWitness(board, steps, bonuses.chainLevel)) {
       return { status: 'proved', steps, seed: random.state } as const;
     }
   }

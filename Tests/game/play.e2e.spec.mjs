@@ -3,6 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, preview } from 'vite';
+import { place, startRun } from '../../src/game/run.ts';
+import { generateSet } from '../../src/game/solver.ts';
 
 let server;
 let url;
@@ -71,4 +73,46 @@ test('shows a placement preview only while the mouse is over the board', async (
   await expect.poll(firstCellColor).toEqual(preview);
   await cell.press('Enter');
   await expect(page.locator('#score')).toHaveText('20 / 1,000');
+});
+
+test('earns a reward, then cancels and confirms an active ability on stage two', async ({ page }) => {
+  test.setTimeout(25_000);
+  let state = startRun(5);
+  let seed = 5;
+  for (let setNumber = 0; state.phase === 'playing' && setNumber < 24; setNumber++) {
+    const offer = generateSet(state.board, 3, 1, seed);
+    expect(offer.status).toBe('proved');
+    seed = offer.seed;
+    for (const [slot, step] of offer.steps.entries()) {
+      await page.locator('#slots button').nth(slot).click();
+      await page.locator('#cells button').nth(step.move.y * 8 + step.move.x).click();
+      state = place(state, slot, step.move.x, step.move.y);
+      if (state.phase !== 'playing') break;
+    }
+  }
+  await expect(page.locator('#rewards button')).toHaveCount(3);
+  await expect(page.locator('#routes button')).toHaveCount(0);
+  await page.getByRole('button', { name: /エマージェンシー Lv.1/ }).click();
+  await page.getByRole('button', { name: '次へ · 通常' }).click();
+  await expect(page.locator('#stage')).toContainText('ステージ 2/10');
+
+  // A fresh tray can place its first piece at the origin on the empty board.
+  await page.locator('#slots button').first().click();
+  await page.locator('#cells button').first().click();
+  const occupied = page.locator('#cells [data-cell="1"]');
+  const before = await occupied.count();
+  expect(before).toBeGreaterThan(0);
+  const active = page.getByRole('button', { name: 'エマージェンシー · 残り1回' });
+  await active.click();
+  await occupied.first().click();
+  await page.getByRole('button', { name: '取消' }).click();
+  await expect(active).toBeEnabled();
+  await expect(occupied).toHaveCount(before);
+  await active.click();
+  await occupied.first().click();
+  const score = await page.locator('#score').textContent();
+  await page.getByRole('button', { name: '能力を使う' }).click();
+  await expect(occupied).toHaveCount(before - 1);
+  await expect(page.locator('#score')).toHaveText(score);
+  await expect(page.getByRole('button', { name: 'エマージェンシー · 残り0回' })).toBeDisabled();
 });

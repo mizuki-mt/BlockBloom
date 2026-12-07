@@ -1,4 +1,4 @@
-# Block Bloom W03 ローカル試遊
+# Block Bloom ローカル試遊
 
 ZIP全体を展開し、Tools と dist があるフォルダで次を実行します。Node.js 18以降が必要です。npmや依存パッケージの導入は不要です。
 
