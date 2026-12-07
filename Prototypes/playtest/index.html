@@ -16,7 +16,7 @@
     <div id="progress" aria-live="polite">盤面が表示されない場合は、ターミナルで <code>node Prototypes/playtest/serve.mjs</code> を実行し、表示されたURLを開いてください。</div>
     <div id="board" aria-label="8×8の盤面"></div>
     <section id="play" aria-label="配置">
-      <p>ピースをドラッグするか、ピースを選んで盤面の配置位置を押してください。</p>
+      <p>ピースをドラッグし、明るく表示された位置で離すと配置できます。ピースと盤面を順に押しても配置できます。</p>
       <div id="pieces" aria-label="提示ピース"></div>
     </section>
     <section id="active" hidden aria-label="アクティブ能力">
@@ -43,5 +43,6 @@
       <option value="control">回転・救済</option>
     </select>
   </main>
+  <div id="drag-ghost" aria-hidden="true" hidden></div>
 </body>
 </html>

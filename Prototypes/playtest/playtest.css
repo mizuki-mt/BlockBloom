@@ -46,8 +46,16 @@ button:focus-visible { outline: 2px solid #ffdc80; outline-offset: 2px; z-index:
 #ability { color: #b6e4ce; }
 
 #pieces button { touch-action: none; user-select: none; }
-#board .preview { background: #639f7c; }
-#board .invalid { background: #a84f53; }
+#pieces button:not(:disabled) { cursor: grab; }
+#pieces button:active:not(:disabled) { cursor: grabbing; }
+#drag-ghost { position: fixed; pointer-events: none; z-index: 2; opacity: 0.85; }
+#drag-ghost .piece {
+  grid-auto-columns: var(--ghost-cell);
+  grid-auto-rows: var(--ghost-cell);
+  gap: var(--ghost-gap);
+}
+#board .preview { background: #639f7c; border-color: #b3f3cf; }
+#board .invalid { background: #a84f53; border-color: #ffb4ad; }
 #board .active-target { outline: 2px solid #ffdc80; outline-offset: -2px; }
 #active { margin-block: 0.75rem; }
 summary { cursor: pointer; }

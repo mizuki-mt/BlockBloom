@@ -3,6 +3,7 @@ import { loadSave, storeSave } from './save.mjs';
 
 const board = document.querySelector('#board');
 const pieces = document.querySelector('#pieces');
+const dragGhost = document.querySelector('#drag-ghost');
 const feedback = document.querySelector('#feedback');
 const rewardPanel = document.querySelector('#reward');
 const choices = document.querySelector('#choices');
@@ -31,6 +32,7 @@ const storageMessages = {
 };
 
 function commit(updated) {
+  endDrag();
   state = updated;
   selected = null;
   aiming = false;
@@ -55,6 +57,12 @@ function tryPlace(index) {
 const cells = Array.from({ length: 64 }, (_, index) => {
   const cell = document.createElement('button');
   cell.type = 'button';
+  for (const eventName of ['pointerenter', 'pointerdown', 'focus']) {
+    cell.addEventListener(eventName, () => {
+      if (selected !== null && !aiming && !drag) previewPlacement(selected, index);
+    });
+  }
+  cell.addEventListener('blur', clearPreview);
   cell.addEventListener('click', () => {
     if (aiming && state.reward === 'SV02' && state.board[index]) {
       activeTarget = index;
@@ -67,23 +75,58 @@ const cells = Array.from({ length: 64 }, (_, index) => {
   return cell;
 });
 
+board.addEventListener('pointerleave', () => {
+  if (!drag) clearPreview();
+});
+
 function dragTarget(event) {
-  return cells.indexOf(document.elementFromPoint(event.clientX, event.clientY));
+  const first = cells[0].getBoundingClientRect();
+  const last = cells[63].getBoundingClientRect();
+  const step = (last.left - first.left) / 7;
+  const x = event.clientX;
+  const y = event.clientY - (drag.touch ? step : 0);
+  const { cells: tiles } = state.pieces[drag.slot];
+  const maxCol = 7 - Math.max(...tiles.map(([col]) => col));
+  const maxRow = 7 - Math.max(...tiles.map(([, row]) => row));
+  const col = Math.min(maxCol, Math.max(0, Math.floor((x - first.left) / step) - drag.anchor.x));
+  const row = Math.min(maxRow, Math.max(0, Math.floor((y - first.top) / step) - drag.anchor.y));
+  const inside = x >= first.left && x < last.right && y >= first.top && y < last.bottom;
+
+  dragGhost.style.setProperty('--ghost-cell', `${first.width}px`);
+  dragGhost.style.setProperty('--ghost-gap', `${step - first.width}px`);
+  dragGhost.style.left = `${x - (drag.anchor.x + 0.5) * step}px`;
+  dragGhost.style.top = `${y - (drag.anchor.y + 0.5) * step}px`;
+  dragGhost.hidden = inside;
+  return inside ? row * 8 + col : -1;
 }
 
 function previewPlacement(slot, index) {
+  clearPreview();
   if (index < 0) return;
   const x = index % 8;
   const y = Math.floor(index / 8);
-  const positions = state.pieces[slot].cells.map(([dx, dy]) => [x + dx, y + dy]);
-  const valid = positions.every(([col, row]) => col < 8 && row < 8 && !state.board[row * 8 + col]);
-  for (const [col, row] of positions) {
-    if (col < 8 && row < 8) cells[row * 8 + col].classList.add(valid ? 'preview' : 'invalid');
+  const piece = state.pieces[slot];
+  const valid = piece.moves.some(move => move.x === x && move.y === y) &&
+    piece.cells.every(([dx, dy]) => !state.board[(y + dy) * 8 + x + dx]);
+  for (const [dx, dy] of piece.cells) {
+    if (x + dx < 8 && y + dy < 8) cells[(y + dy) * 8 + x + dx].classList.add(valid ? 'preview' : 'invalid');
   }
 }
 
 function clearPreview() {
   for (const cell of cells) cell.classList.remove('preview', 'invalid');
+}
+
+function endDrag() {
+  drag = null;
+  dragGhost.hidden = true;
+  clearPreview();
+}
+
+function selectPiece(index) {
+  selected = index;
+  renderSelection();
+  cells.find((cell, i) => !state.board[i])?.focus({ preventScroll: true });
 }
 
 const slots = Array.from({ length: 3 }, (_, index) => {
@@ -92,24 +135,36 @@ const slots = Array.from({ length: 3 }, (_, index) => {
   slot.addEventListener('pointerdown', event => {
     ignoreClick = false;
     if (aiming || state.phase !== 'playing' || drag || event.button !== 0 || !event.isPrimary) return;
-    drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
-    slot.setPointerCapture(event.pointerId);
+    const piece = state.pieces[index];
+    if (!piece) return;
+    const tile = event.target.closest('[data-piece-cell]');
+    const [x, y] = tile ? tile.dataset.pieceCell.split(',').map(Number) :
+      [Math.floor(Math.max(...piece.cells.map(([col]) => col)) / 2),
+        Math.floor(Math.max(...piece.cells.map(([, row]) => row)) / 2)];
+    drag = { slot: index, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+      touch: event.pointerType === 'touch', anchor: { x, y }, moved: false };
+    // Touch already captures on the pressed tile, preserving its tap target.
+    if (!drag.touch) slot.setPointerCapture(event.pointerId);
   });
   slot.addEventListener('pointermove', event => {
     if (drag?.pointer !== event.pointerId) return;
-    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= 8) drag.moved = true;
-    if (!drag.moved) return;
-    clearPreview();
+    if (!drag.moved) {
+      if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
+      drag.moved = true;
+      dragGhost.replaceChildren(piecePreview(state.pieces[index]));
+    }
     previewPlacement(index, dragTarget(event));
   });
   slot.addEventListener('pointerup', event => {
     if (drag?.pointer !== event.pointerId) return;
-    const moved = drag.moved;
-    drag = null;
-    clearPreview();
-    if (!moved) return;
+    const { moved, touch } = drag;
+    const destination = moved ? dragTarget(event) : -1;
+    endDrag();
+    if (!moved) {
+      if (touch) selectPiece(index);
+      return;
+    }
     ignoreClick = true;
-    const destination = dragTarget(event);
     if (destination >= 0) {
       selected = index;
       tryPlace(destination);
@@ -119,8 +174,7 @@ const slots = Array.from({ length: 3 }, (_, index) => {
   for (const eventName of ['pointercancel', 'lostpointercapture']) {
     slot.addEventListener(eventName, event => {
       if (drag?.pointer !== event.pointerId) return;
-      drag = null;
-      clearPreview();
+      endDrag();
     });
   }
   slot.addEventListener('click', event => {
@@ -131,9 +185,7 @@ const slots = Array.from({ length: 3 }, (_, index) => {
       render();
       return;
     }
-    selected = index;
-    renderSelection();
-    cells.find((cell, i) => !state.board[i])?.focus();
+    selectPiece(index);
   });
   pieces.append(slot);
   return slot;
@@ -145,6 +197,7 @@ function piecePreview(piece) {
   preview.setAttribute('aria-hidden', 'true');
   for (const [x, y] of piece.cells) {
     const tile = document.createElement('span');
+    tile.dataset.pieceCell = `${x},${y}`;
     tile.style.gridColumn = x + 1;
     tile.style.gridRow = y + 1;
     preview.append(tile);
@@ -241,6 +294,7 @@ function render() {
 }
 
 aim.addEventListener('click', () => {
+  endDrag();
   aiming = true;
   selected = null;
   render();
