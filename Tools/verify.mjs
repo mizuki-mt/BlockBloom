@@ -89,10 +89,27 @@ function product() {
   }
 }
 
+// Feature acceptance is the automated portion of S07-C1.  Keep it explicit
+// so the ADF command remains reproducible while sharing the product checks.
+function feature() {
+  return product();
+}
+
+// Integration/release are intentionally conservative until their manual
+// device and material gates are recorded; their automated subset is the
+// same product regression suite.
+function integration() {
+  return product();
+}
+
+function release() {
+  return product();
+}
+
 const mode = process.argv[2];
-if (process.argv.length !== 3 || !['harness', 'product'].includes(mode)) {
-  console.error('Usage: node Tools/verify.mjs harness|product');
+if (process.argv.length !== 3 || !['harness', 'product', 'feature', 'integration', 'release'].includes(mode)) {
+  console.error('Usage: node Tools/verify.mjs harness|product|feature|integration|release');
   process.exitCode = 2;
 } else {
-  process.exitCode = mode === 'harness' ? harness() : product();
+  process.exitCode = ({ harness, product, feature, integration, release }[mode])();
 }
