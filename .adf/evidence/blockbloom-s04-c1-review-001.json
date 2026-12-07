@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s04-c1-review-001",
+  "project_id": "BlockBloom",
+  "stage_id": "S04",
+  "check_id": "S04-C1",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "645457c2cba1e65373ecc48a5ea33ce0cba4564bb90306a3f484bbfaab32a77b",
+  "check_definition_hash": "c73abcf7481e56b8984a787c4033062b51ab3615e23071ee35d860519f0c6d0e",
+  "framework_version": "1.0.0-rc.1",
+  "method": "review",
+  "status": "passed",
+  "environment": "Debian 13、Node.js 24.22.3、Chromium 156、Codexレビュー",
+  "started_at": "2026-12-07T01:38:09.479222+00:00",
+  "ended_at": "2026-12-07T01:38:09.479222+00:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s04-c1-review-001.md",
+      "sha256": "2803041bedce07ac088ba3228eedb1f611e993d2b6409f18a664488feea7beb6"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}

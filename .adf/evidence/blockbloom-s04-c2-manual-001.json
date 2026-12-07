@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s04-c2-manual-001",
+  "project_id": "BlockBloom",
+  "stage_id": "S04",
+  "check_id": "S04-C2",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "645457c2cba1e65373ecc48a5ea33ce0cba4564bb90306a3f484bbfaab32a77b",
+  "check_definition_hash": "63fca9cc2ab0b2c73c592269e4a75d31ee9cfd0f41f06536abb6e06151e54ee8",
+  "framework_version": "1.0.0-rc.1",
+  "method": "manual",
+  "status": "passed",
+  "environment": "利用者のローカルPCとスマートフォンのクラウドプレビュー。型番・ブラウザ版は未記録",
+  "started_at": "2026-12-07T01:38:09.479222+00:00",
+  "ended_at": "2026-12-07T01:38:09.479222+00:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s04-c2-manual-001.md",
+      "sha256": "da7ca221e88628dc33372374162ba44a5fdccbe408c0a80847fcbb502ecc0920"
+    }
+  ],
+  "human_reference": "本スレッドの利用者。配置改善後の返信「改善されました」、スマホ試遊の返信「問題ありません。」、報酬評価の返信「確認できました。問題ありません。」",
+  "reason": null
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s04-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S04",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "645457c2cba1e65373ecc48a5ea33ce0cba4564bb90306a3f484bbfaab32a77b",
+  "evidence_ids": [
+    "blockbloom-s04-c1-review-001",
+    "blockbloom-s04-c2-manual-001"
+  ],
+  "decision": "approved",
+  "human_reference": "本スレッドでS04工程の完了承認を求めた直後の利用者返信「承認します」",
+  "reason": "PCとスマートフォンの試遊結果を受けたS04工程完了の明示承認。",
+  "conditions": "追加条件の提示なし。",
+  "created_at": "2026-12-07T01:38:09.479402+00:00"
+}
