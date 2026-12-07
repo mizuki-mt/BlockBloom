@@ -41,10 +41,40 @@ export const abilities = {
   SV05: { name: 'ラストスタンド', tags: ['rescue', 'clear'], descriptions:
     ['配置不能時に横1列を消去、1回/ステージ', '配置不能時に横2列を消去、1回/ステージ',
       '配置不能時に横3列と縦1列を消去、1回/ステージ'] },
+  DS02: { name: 'コーナーブレイク', tags: ['line', 'clear'], descriptions:
+    ['累計4ラインごとに角付近1マス消去', '累計3ラインごとに角付近1マス消去', '累計2ラインごとに角付近2マス消去'] },
+  DS03: { name: 'クロスバースト', tags: ['line', 'multi', 'clear'], descriptions:
+    ['縦横の交差点周辺3×3を消去', '縦横の交差点周辺5×5を消去', '縦横の交差点周辺7×7を消去。成功時に固定200点'] },
+  DS04: { name: 'ボム', tags: ['control', 'rescue', 'clear'], descriptions:
+    ['指定2×2を消去、1回/ステージ', '指定3×3を消去、1回/ステージ', '指定3×3と外周2マスを消去、2回/ステージ'] },
+  DS05: { name: 'ブロックウェーブ', tags: ['combo', 'clear'], descriptions:
+    ['5コンボごとに横1列を消去', '4コンボごとに横1列を消去', '3コンボごとに横1列と隣接行の2マスを消去'] },
+  BL02: { name: 'ミドルブースト', tags: ['placement'], descriptions:
+    ['中型の抽選ウェイト +15', '中型の抽選ウェイト +30', '中型の抽選ウェイト +45、中型の配置点 +50%'] },
+  BL04: { name: 'バラエティ', tags: ['placement', 'control'], descriptions:
+    ['セット内で既出の形状系統の重み0.7倍', '既出の重み0.4倍', '既出の重み0.1倍。異なる3種を使い切ると固定50点'] },
+  BL05: { name: 'スマートドロー', tags: ['placement', 'control', 'rescue'], descriptions:
+    ['占有率50%以上で小型ウェイト +15', '占有率50%以上で小型ウェイト +30',
+      '占有率50%以上で小型ウェイト +45、75%以上ではさらに +20'] },
+  OP03: { name: 'リロール', tags: ['control', 'rescue'], descriptions:
+    ['残りピースを再抽選、1回/ステージ', '残りピースを再抽選、2回/ステージ', '残りピースを再抽選、3回/ステージ。1個保持可能'] },
+  OP04: { name: 'モーフィング', tags: ['control', 'rescue'], descriptions:
+    ['ピースを単体に変更、1回/ステージ', 'ピースを単体に変更、2回/ステージ', 'ピースを単体か2連に変更、3回/ステージ'] },
+  OP05: { name: 'リチャージ', tags: ['control'], descriptions:
+    ['選択した手動能力の回数 +1', '選択した手動能力の回数 +2', '選択した手動能力の回数 +3。別の手動能力にも +1'] },
+  SV01: { name: 'ピンチブースト', tags: ['rescue'], descriptions:
+    ['占有率75%以上でライン得点 +30%', '占有率75%以上でライン得点 +50%',
+      '占有率75%以上でライン得点 +70%、90%以上ならさらに +30%'] },
+  SV04: { name: 'リワインド', tags: ['control', 'rescue'], descriptions:
+    ['直前の配置を取り消す、1回/ステージ', '直前の配置を取り消す、2回/ステージ',
+      '直前の配置を取り消す、3回/ステージ。次回の消去点 +20%'] },
 } as const;
 
 export type AbilityId = keyof typeof abilities;
-export type ActiveId = 'OP01' | 'SV02';
+export const manualIds = ['OP01', 'SV02', 'DS04', 'OP03', 'OP04', 'SV04'] as const;
+export type ManualId = typeof manualIds[number];
+export type ActiveId = ManualId | 'iris';
+export const lockedIds = ['DS03', 'OP04', 'SV04', 'SC05', 'CB05', 'SV05'] as const satisfies readonly AbilityId[];
 export type Levels = Readonly<Partial<Record<AbilityId, number>>>;
 export const abilityIds = Object.keys(abilities) as AbilityId[];
 
@@ -53,8 +83,8 @@ export function abilityDescription(id: AbilityId, level: number) {
 }
 
 export type Rarity = 'C' | 'R' | 'E';
-const rare = new Set<AbilityId>(['SC04', 'CB03', 'CB04', 'SV03']);
-const epic = new Set<AbilityId>(['SC05', 'CB05', 'SV05']);
+const rare = new Set<AbilityId>(['SC04', 'CB03', 'CB04', 'DS03', 'DS04', 'BL04', 'OP03', 'OP04', 'SV03', 'SV04']);
+const epic = new Set<AbilityId>(['SC05', 'CB05', 'DS05', 'BL05', 'OP05', 'SV05']);
 
 export function rarityOf(id: AbilityId): Rarity {
   return epic.has(id) ? 'E' : rare.has(id) ? 'R' : 'C';

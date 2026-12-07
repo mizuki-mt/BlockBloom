@@ -25,5 +25,7 @@ export function placeOnBoard(board: Board, shape: Shape, x: number, y: number) {
   const completed = lineIndices.filter(line => line.every(index => next[index] !== 0));
   const cleared = new Set(completed.flat());
   for (const index of cleared) next[index] = 0;
-  return { board: next, lines: completed.length, cleared };
+  const crossings = completed.filter(line => line[0] % 8 === 0 && line[1] === line[0] + 1)
+    .flatMap(row => completed.filter(line => line[1] === line[0] + 8).map(column => row[0] + column[0]));
+  return { board: next, lines: completed.length, cleared, crossings };
 }

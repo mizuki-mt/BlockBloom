@@ -10,9 +10,12 @@
   <main>
     <header class="top">
       <h1>Block Bloom</h1>
+      <button id="pause" type="button">ポーズ</button>
       <div class="new-run">
         <label for="character">次のランのキャラ</label>
         <select id="character"></select>
+        <label for="difficulty">難易度</label>
+        <select id="difficulty"></select>
         <button id="restart" type="button">最初から</button>
       </div>
     </header>
@@ -43,6 +46,14 @@
     <div id="rewards" aria-label="報酬候補"></div>
     <p id="status" role="status"></p>
     <div id="routes" aria-label="次のステージ"></div>
+    <p id="save-status" role="alert" hidden></p>
+    <button id="retry-save" type="button" hidden>保存を再試行</button>
+    <details id="collection"><summary>能力図鑑・履歴</summary><ul id="catalog"></ul><ol id="history"></ol></details>
+    <dialog id="pause-menu"><form method="dialog">
+      <h2>ポーズ</h2>
+      <label><input id="less-motion" type="checkbox"> 演出を減らす</label>
+      <button>再開</button>
+    </form></dialog>
   </main>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { abilityIds, abilities, rarityOf, type AbilityId, type Levels, type Rarity } from '../content/abilities';
+import { abilityIds, abilities, lockedIds, rarityOf, type AbilityId, type Levels, type Rarity } from '../content/abilities';
 import { characters, type CharacterId } from '../content/characters';
 import { shapes, type Shape } from '../content/shapes';
 import type { Board } from './board';
@@ -7,10 +7,11 @@ import { randomStream } from './random';
 const rarities = ['C', 'R', 'E'] as const;
 
 export function drawRewards(
-  levels: Levels, seed: number, character: CharacterId = 'CH01', stage = 1, favored = false,
+  levels: Levels, seed: number, character: CharacterId = 'CH01', stage = 1, favored = false, unlocked?: readonly AbilityId[],
 ) {
   const random = randomStream(seed);
-  const pool = abilityIds.filter(id => (levels[id] ?? 0) < 3);
+  const pool = abilityIds.filter(id => (levels[id] ?? 0) < 3 &&
+    (unlocked === undefined || levels[id] || !lockedIds.some(locked => locked === id) || unlocked.includes(id)));
   const choices: AbilityId[] = [];
   const relevantTags = new Set<string>(characters[character].tags);
   for (const id of abilityIds) {

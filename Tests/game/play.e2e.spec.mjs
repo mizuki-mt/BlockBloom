@@ -44,6 +44,7 @@ test('places a piece, rejects overlap and starts a fresh run', async ({ page }) 
   await page.getByRole('button', { name: '1行1列、配置済み' }).click();
   await expect(page.getByRole('status')).toHaveText('ここには配置できません。');
   await expect(page.locator('#score')).toHaveText('20 / 1,000');
+  page.once('dialog', dialog => dialog.accept());
   await page.getByRole('button', { name: '最初から' }).click();
   await expect(page.locator('#score')).toHaveText('0 / 1,000');
   await expect(page.locator('#cells [data-cell="1"]')).toHaveCount(0);
@@ -79,7 +80,7 @@ test('shows a placement preview only while the mouse is over the board', async (
 test('earns a reward, then cancels and confirms an active ability on stage two', async ({ page }) => {
   test.setTimeout(25_000);
   const startSeed = Array.from({ length: 100 }, (_, index) => index + 1)
-    .find(candidate => drawRewards({ SC01: 1 }, startRun(candidate).rewardSeed).choices.includes('SV02'));
+    .find(candidate => drawRewards({ SC01: 1 }, startRun(candidate).rewardSeed, 'CH01', 1, false, []).choices.includes('SV02'));
   expect(startSeed).toBeDefined();
   await page.evaluate(seed => {
     crypto.getRandomValues = array => { array[0] = seed; return array; };
@@ -134,4 +135,23 @@ test('starts a run as Sol and presents his innate and initial abilities', async 
   await expect(page.locator('#innate-ability')).toContainText('5コンボ到達ごとに固定150点');
   await expect(page.locator('#loadout')).toContainText('コンボマスター Lv.1');
   await expect(page.getByRole('heading', { name: 'ミントの能力' })).toHaveCount(0);
+});
+
+
+test('restores the board and score after reloading a saved run', async ({ page }) => {
+  await page.locator('#slots button').first().click();
+  await page.locator('#cells button').first().click();
+  await page.waitForFunction(async () => new Promise(resolve => {
+    const request = indexedDB.open('block-bloom', 1);
+    request.onsuccess = () => {
+      const db = request.result;
+      const read = db.transaction('save').objectStore('save').get('current');
+      read.onsuccess = () => { db.close(); resolve(read.result?.run.score === 20); };
+      read.onerror = () => { db.close(); resolve(false); };
+    };
+    request.onerror = () => resolve(false);
+  }));
+  await page.reload();
+  await expect(page.locator('#score')).toHaveText('20 / 1,000');
+  await expect(page.locator('#cells [data-cell="1"]')).toHaveCount(2);
 });

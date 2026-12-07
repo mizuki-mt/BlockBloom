@@ -25,3 +25,10 @@ export const ruleNames: Record<Rule, string> = {
 export function obstaclesFor(stage: number, rule: Rule): readonly Point[] {
   return rule === 'obstacles' ? (stage === 5 ? sixObstacles : fourObstacles) : [];
 }
+
+export const difficulties = [
+  { name: 'Normal', rate: 100, shift: 0 },
+  { name: 'Challenge 1', rate: 120, shift: 5 },
+  { name: 'Challenge 2', rate: 145, shift: 10 },
+  { name: 'Challenge 3', rate: 175, shift: 15 },
+] as const;
