@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s06-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S06",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "58aa88e3dcfa15438e0efae431e43f9a424496cc1ed92dbc8918089886f38e69",
+  "evidence_ids": [
+    "blockbloom-s06-c1-review-001",
+    "a1f24871d2d849a7909fcb9845a32bc4"
+  ],
+  "decision": "approved",
+  "human_reference": "本スレッドでS06-C1・C2の合格結果を提示し、S06工程の完了承認を求めた直後の利用者返信「承認します」",
+  "reason": "検証環境・品質管理基盤の文書レビューと実行検証を受けたS06工程完了の明示承認。",
+  "conditions": "追加条件の提示なし。",
+  "created_at": "2026-12-07T01:59:55.908369+00:00"
+}
