@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "a1f24871d2d849a7909fcb9845a32bc4",
+  "project_id": "BlockBloom",
+  "stage_id": "S06",
+  "check_id": "S06-C2",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "58aa88e3dcfa15438e0efae431e43f9a424496cc1ed92dbc8918089886f38e69",
+  "check_definition_hash": "a02fb7e41896731732f6f45ed43fb7ec782cfb52a9b4592b314113c46b0e824a",
+  "framework_version": "1.0.0-rc.1",
+  "method": "command",
+  "status": "passed",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41; Python 3.12.14; HEAD c6ca0592605961d7c7a2ce221044d807949c31db; elapsed 12.431s",
+  "started_at": "2026-12-07T01:54:22.745859+00:00",
+  "ended_at": "2026-12-07T01:54:35.173721+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/a1f24871d2d849a7909fcb9845a32bc4.log",
+      "sha256": "b69ee183feca8dc8ba223dd7fd7242a1235862fdccfbd267377be1a4745a8ae2"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}

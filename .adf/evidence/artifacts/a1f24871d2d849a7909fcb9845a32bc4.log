@@ -1,0 +1,169 @@
+{"name":"TypeScript accepts valid fixture","expected":0,"actual":0,"result":"passed","status":0,"signal":null}
+{"name":"TypeScript rejects invalid value","expected":2,"actual":2,"result":"failed","status":2,"signal":null}
+Tests/harness/rejected.ts(2,7): error TS2322: Type 'string' is not assignable to type 'number'.
+{"name":"Vitest accepts placement fixture","expected":0,"actual":0,"result":"passed","status":0,"signal":null}
+RUN  v4.1.12 /workspace/BlockBloom
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:54:24
+   Duration  131ms (transform 23ms, setup 0ms, import 35ms, tests 3ms, environment 0ms)
+{"name":"Vitest reports an intentional assertion failure","expected":1,"actual":1,"result":"failed","status":1,"signal":null}
+RUN  v4.1.12 /workspace/BlockBloom
+
+ ❯ Tests/harness/placement.unit.test.ts (2 tests | 1 failed) 7ms
+   × a free cell accepts a placement and awards points 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  01:54:25
+   Duration  212ms (transform 25ms, setup 0ms, import 34ms, tests 7ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Tests/harness/placement.unit.test.ts > a free cell accepts a placement and awards points
+AssertionError: expected { placed: true, points: 10 } to deeply equal { placed: true, points: 11 }
+
+- Expected
++ Received
+
+  {
+    "placed": true,
+-   "points": 11,
++   "points": 10,
+  }
+
+ ❯ Tests/harness/placement.unit.test.ts:6:35
+      4| test('a free cell accepts a placement and awards points', () => {
+      5|   const expectedPoints = process.env.BLOCK_BLOOM_EXPECT_FAILURE === 'u…
+      6|   expect(placeOnEmptyCell(false)).toEqual({ placed: true, points: expe…
+       |                                   ^
+      7| });
+      8|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+{"name":"Vite builds valid fixture","expected":0,"actual":0,"result":"passed","status":0,"signal":null}
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../../tmp/blockbloom-s06-72wxYJ/dist/index.html                0.39 kB │ gzip: 0.30 kB
+../../../../../tmp/blockbloom-s06-72wxYJ/dist/assets/index-CoR21Irn.js  0.99 kB │ gzip: 0.54 kB
+✓ built in 65ms
+{"name":"Vite rejects missing module","expected":1,"actual":1,"result":"failed","status":1,"signal":null}
+vite v7.3.8 building client environment for production...
+✓ 0 modules transformed.
+✗ Build failed in 18ms
+error during build:
+[vite:build-html] Failed to resolve ./missing-entry.ts from /workspace/BlockBloom/Tests/harness/broken-site/index.html
+file: /workspace/BlockBloom/Tests/harness/broken-site/index.html
+    at file:///workspace/BlockBloom/node_modules/vite/dist/node/chunks/config.js:24163:64
+    at async Promise.all (index 0)
+    at async Object.handler (file:///workspace/BlockBloom/node_modules/vite/dist/node/chunks/config.js:24260:5)
+    at async transform (file:///workspace/BlockBloom/node_modules/rollup/dist/es/shared/node-entry.js:23340:16)
+    at async ModuleLoader.addModuleSource (file:///workspace/BlockBloom/node_modules/rollup/dist/es/shared/node-entry.js:23569:32)
+{"name":"Playwright verifies built fixture","expected":0,"actual":0,"result":"passed","status":0,"signal":null}
+Running 5 tests using 2 workers
+
+  ✓  2 [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (454ms)
+  ✓  3 [desktop-webkit] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (1.4s)
+  ✓  1 [desktop-firefox] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (2.6s)
+  ✓  4 [android-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (232ms)
+  ✓  5 [ios-webkit] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (286ms)
+
+  5 passed (5.3s)
+(node:15081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+(node:15253) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+(node:15415) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+(node:15506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"name":"Playwright reports an intentional assertion failure","expected":1,"actual":1,"result":"failed","status":1,"signal":null}
+Running 1 test using 1 worker
+
+  ✘  1 [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (1.1s)
+
+
+  1) [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "11"
+    Received: "10"
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 1000ms
+      - waiting for getByRole('status')
+        11 × locator resolved to <output aria-live="polite">10</output>
+           - unexpected value "10"
+
+
+      30 |   await place.click();
+      31 |   const expectedPoints = process.env.BLOCK_BLOOM_EXPECT_FAILURE === 'browser' ? '11' : '10';
+    > 32 |   await expect(score).toHaveText(expectedPoints, { timeout: 1_000 });
+         |                       ^
+      33 |   await place.click();
+      34 |   await expect(score).toHaveText('10');
+      35 | });
+        at /workspace/BlockBloom/Tests/harness/placement.e2e.spec.mjs:32:23
+
+    Error Context: ../../tmp/blockbloom-s06-72wxYJ/results/harness-placement.e2e-bund-f9dc4-bpath-and-handles-placement-desktop-chromium/error-context.md
+
+    Error Context: ../../tmp/blockbloom-s06-72wxYJ/results/harness-placement.e2e-bund-f9dc4-bpath-and-handles-placement-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement 
+(node:15593) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"name":"Playwright reports an unavailable browser","expected":"unavailable","actual":"unavailable","result":"unavailable","status":1,"signal":null}
+Running 1 test using 1 worker
+
+  ✘  1 [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement (0ms)
+
+
+  1) [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement 
+
+    Error: browserType.launch: Executable doesn't exist at /tmp/blockbloom-s06-72wxYJ/uninstalled-browsers/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ../../tmp/blockbloom-s06-72wxYJ/results/harness-placement.e2e-bund-f9dc4-bpath-and-handles-placement-desktop-chromium/error-context.md
+
+    Error Context: ../../tmp/blockbloom-s06-72wxYJ/results/harness-placement.e2e-bund-f9dc4-bpath-and-handles-placement-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › Tests/harness/placement.e2e.spec.mjs:24:1 › bundled fixture starts under the release subpath and handles placement 
+(node:15675) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"name":"ADF accepts the repository records","expected":0,"actual":0,"result":"passed","status":0,"signal":null}
+{
+  "valid": true,
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "58aa88e3dcfa15438e0efae431e43f9a424496cc1ed92dbc8918089886f38e69"
+}
+{"name":"ADF rejects an invalid stage","expected":2,"actual":2,"result":"failed","status":2,"signal":null}
+Invalid input: unknown stage
+{"name":"Runner reports an unavailable executable","expected":"unavailable","actual":"unavailable","result":"unavailable","status":null,"error":"ENOENT","signal":null}
+{"name":"Runner reports timeout","expected":"timeout","actual":"timeout","result":"timeout","status":null,"error":"ETIMEDOUT","signal":"SIGTERM"}
+{"mode":"harness","checks":13,"result":"passed"}
