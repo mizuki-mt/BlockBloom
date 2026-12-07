@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, preview } from 'vite';
+import { drawRewards } from '../../src/game/abilities.ts';
 import { place, startRun } from '../../src/game/run.ts';
 import { generateSet } from '../../src/game/solver.ts';
 
@@ -77,8 +78,15 @@ test('shows a placement preview only while the mouse is over the board', async (
 
 test('earns a reward, then cancels and confirms an active ability on stage two', async ({ page }) => {
   test.setTimeout(25_000);
-  let state = startRun(5);
-  let seed = 5;
+  const startSeed = Array.from({ length: 100 }, (_, index) => index + 1)
+    .find(candidate => drawRewards({ SC01: 1 }, startRun(candidate).rewardSeed).choices.includes('SV02'));
+  expect(startSeed).toBeDefined();
+  await page.evaluate(seed => {
+    crypto.getRandomValues = array => { array[0] = seed; return array; };
+  }, startSeed);
+  await page.getByRole('button', { name: '最初から' }).click();
+  let state = startRun(startSeed);
+  let seed = startSeed;
   for (let setNumber = 0; state.phase === 'playing' && setNumber < 24; setNumber++) {
     const offer = generateSet(state.board, 3, 1, seed);
     expect(offer.status).toBe('proved');
@@ -115,4 +123,15 @@ test('earns a reward, then cancels and confirms an active ability on stage two',
   await expect(occupied).toHaveCount(before - 1);
   await expect(page.locator('#score')).toHaveText(score);
   await expect(page.getByRole('button', { name: 'エマージェンシー · 残り0回' })).toBeDisabled();
+});
+
+
+test('starts a run as Sol and presents his innate and initial abilities', async ({ page }) => {
+  await page.getByLabel('次のランのキャラ').selectOption('CH02');
+  await expect(page.getByRole('heading', { name: 'ミントの能力' })).toBeVisible();
+  await page.getByRole('button', { name: '最初から' }).click();
+  await expect(page.getByRole('heading', { name: 'ソルの能力' })).toBeVisible();
+  await expect(page.locator('#innate-ability')).toContainText('5コンボ到達ごとに固定150点');
+  await expect(page.locator('#loadout')).toContainText('コンボマスター Lv.1');
+  await expect(page.getByRole('heading', { name: 'ミントの能力' })).toHaveCount(0);
 });

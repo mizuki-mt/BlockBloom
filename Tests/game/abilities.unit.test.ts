@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { abilityIds, type Levels } from '../../src/content/abilities';
+import { abilityIds, rarityOf, type Levels } from '../../src/content/abilities';
 import { shapes } from '../../src/content/shapes';
 import { chainBlast, drawRewards, emergencyCells, rotateShape } from '../../src/game/abilities';
 import type { Cell } from '../../src/game/board';
@@ -15,7 +15,8 @@ test('rewards are deterministic and distinct, and capped abilities are excluded'
   const levels = { SC01: 1, CB01: 3, DS01: 3, BL01: 2, OP01: 3, SV02: 0 };
   const drawn = drawRewards(levels, 19);
   expect(drawn).toEqual(drawRewards(levels, 19));
-  expect(new Set(drawn.choices)).toEqual(new Set(['SC01', 'BL01', 'SV02']));
+  expect(new Set(drawn.choices).size).toBe(3);
+  expect(drawn.choices.every(id => levels[id as keyof typeof levels] !== 3)).toBe(true);
   expect(['SC01', 'BL01']).toContain(drawn.choices[0]);
   const capped = Object.fromEntries(abilityIds.map(id => [id, 3]));
   expect(drawRewards(capped, 1).choices).toEqual([]);
@@ -116,4 +117,81 @@ test('offers only effective recovery targets before ending a blocked run', () =>
   expect(useActive(state, 'OP01', 0).phase).toBe('playing');
   expect(useActive(state, 'SV02', 1).phase).toBe('playing');
   expect(declineRescue(state).phase).toBe('lost');
+});
+
+
+test('Sol starts with combo mastery and stacks independent fixed threshold bonuses', () => {
+  const sol = startRun(5, 'CH02');
+  expect(sol.levels).toEqual({ CB01: 1 });
+  const board = Array.from({ length: 64 }, (_, index): Cell =>
+    index > 0 && (index < 8 || index % 8 === 0) ? 1 : 0);
+  const result = place({ ...sol, board, combo: 4, levels: { ...sol.levels, CB03: 1 }, pieces: [single] }, 0, 0, 0);
+  expect(result.combo).toBe(5);
+  expect(result.last?.linePoints).toBe(444);
+  expect(result.last?.fixedPoints).toBe(300);
+  expect(result.score).toBe(754);
+});
+
+test('adds within multiplier groups and consumes an operation bonus only on a clear', () => {
+  const mint = startRun(5);
+  const cross = Array.from({ length: 64 }, (_, index): Cell =>
+    index > 0 && (index < 8 || index % 8 === 0) ? 1 : 0);
+  const multi = place({ ...mint, board: cross, levels: { SC01: 3, SC03: 3 }, pieces: [single] }, 0, 0, 0);
+  expect(multi.score).toBe(1093);
+
+  const row = Array.from({ length: 64 }, (_, index): Cell => index > 0 && index < 8 ? 1 : 0);
+  row[33] = 1;
+  const before = { ...mint, board: row, levels: { SC01: 1, SC04: 3, OP02: 3, SV02: 1 },
+    active: { OP01: 0, SV02: 1, freeRotate: false }, pieces: [single, single, single] };
+  const armed = useActive(before, 'SV02', 33);
+  expect(armed.operationPending).toBe(true);
+  const afterMiss = place(armed, 1, 1, 4);
+  expect(afterMiss.operationPending).toBe(true);
+  const clear = place(afterMiss, 0, 0, 0);
+  expect(clear.last?.linePoints).toBe(630);
+  expect(clear.last?.fixedPoints).toBe(150);
+  expect(clear.operationPending).toBe(false);
+});
+
+test('awards the extra perfect-clear points once and uses actual post-clear occupancy', () => {
+  const row = Array.from({ length: 64 }, (_, index): Cell => index > 0 && index < 8 ? 1 : 0);
+  const before = { ...startRun(5), board: row, goal: 9999, levels: { SC05: 3 }, pieces: [single, single, single] };
+  const first = place(before, 0, 0, 0);
+  expect(first.last?.fixedPoints).toBe(1500);
+  expect(first.perfectUsed).toBe(true);
+  const again = place({ ...first, board: row }, 1, 0, 0);
+  expect(again.last?.fixedPoints).toBe(1200);
+  const blocked = row.slice();
+  blocked[16] = 2;
+  expect(place({ ...before, board: blocked }, 0, 0, 0).last?.fixedPoints).toBe(0);
+});
+
+test('favored rewards retain the upgrade slot and include a legal new rare or epic', () => {
+  for (let seed = 0; seed < 100; seed++) {
+    const { choices } = drawRewards({ SC01: 1 }, seed * 1_000_003, 'CH01', 5, true);
+    expect(choices[0]).toBe('SC01');
+    expect(choices.slice(1).some(id => rarityOf(id) !== 'C')).toBe(true);
+    expect(new Set(choices).size).toBe(3);
+  }
+});
+
+test('tries recovery before last stand, preserves used slots and consumes only the successful rescue', () => {
+  const board = Array.from({ length: 64 }, (_, index): Cell => (index + Math.floor(index / 8)) % 2 ? 1 : 0);
+  const base = { ...startRun(4), phase: 'rescue', board, pieces: [null, square, null],
+    levels: { SV03: 3, SV05: 1 }, automatic: { redraw: 3, stand: true } } as const;
+  const redrawn = declineRescue(base);
+  expect(redrawn.phase).toBe('playing');
+  expect(redrawn.lastRescue).toBe('redraw');
+  expect(redrawn.pieces).toEqual([null, single, null]);
+  expect(redrawn.automatic).toEqual({ redraw: 2, stand: true });
+  expect(redrawn.recoveryPending).toBe(true);
+
+  const full = Array<Cell>(64).fill(2);
+  full[0] = full[1] = 1;
+  const stand = declineRescue({ ...base, board: full, pieces: [null, domino, null] });
+  expect(stand.phase).toBe('playing');
+  expect(stand.lastRescue).toBe('stand');
+  expect(stand.automatic).toEqual({ redraw: 3, stand: false });
+  expect(stand.board[0]).toBe(0);
+  expect(stand.board[2]).toBe(2);
 });

@@ -10,7 +10,11 @@
   <main>
     <header class="top">
       <h1>Block Bloom</h1>
-      <button id="restart" type="button">最初から</button>
+      <div class="new-run">
+        <label for="character">次のランのキャラ</label>
+        <select id="character"></select>
+        <button id="restart" type="button">最初から</button>
+      </div>
     </header>
     <section aria-label="進行状況">
       <p id="stage"></p>
@@ -25,9 +29,9 @@
       <p>ピースを選び、盤面で配置する位置を押してください。</p>
       <div id="slots"></div>
     </section>
-    <section aria-label="ミントの能力">
-      <h2>ミントの能力</h2>
-      <p>固有能力 · ライン得点 +20%</p>
+    <section aria-labelledby="character-abilities">
+      <h2 id="character-abilities"></h2>
+      <p id="innate-ability"></p>
       <ul id="loadout"></ul>
       <div id="active-controls"></div>
       <div id="active-target" hidden>

@@ -36,3 +36,6 @@ h2 { margin: .75rem 0 .3rem; font-size: 1rem; }
 #rewards, #active-controls { display: flex; flex-wrap: wrap; gap: .4rem; }
 #rewards button { flex: 1 1 9rem; }
 #active-instructions { margin: .4rem 0; }
+.new-run { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .35rem; }
+.new-run label { font-size: .8rem; }
+.new-run select { min-height: 44px; border: 1px solid #668d7d; border-radius: .4rem; font: inherit; }

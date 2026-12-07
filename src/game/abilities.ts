@@ -1,30 +1,58 @@
-import { abilityIds, abilities, type AbilityId, type Levels } from '../content/abilities';
+import { abilityIds, abilities, rarityOf, type AbilityId, type Levels, type Rarity } from '../content/abilities';
+import { characters, type CharacterId } from '../content/characters';
 import { shapes, type Shape } from '../content/shapes';
 import type { Board } from './board';
 import { randomStream } from './random';
 
-export function drawRewards(levels: Levels, seed: number) {
+const rarities = ['C', 'R', 'E'] as const;
+
+export function drawRewards(
+  levels: Levels, seed: number, character: CharacterId = 'CH01', stage = 1, favored = false,
+) {
   const random = randomStream(seed);
   const pool = abilityIds.filter(id => (levels[id] ?? 0) < 3);
   const choices: AbilityId[] = [];
-  const relevantTags = new Set<string>(['line', 'placement']);
+  const relevantTags = new Set<string>(characters[character].tags);
   for (const id of abilityIds) {
     if (levels[id]) for (const tag of abilities[id].tags) relevantTags.add(tag);
   }
   const relevance = (id: AbilityId) => abilities[id].tags.filter(tag => relevantTags.has(tag)).length;
+  const weights: Record<Rarity, number> = stage <= 3 ? { C: 70, R: 25, E: 5 }
+    : stage <= 6 ? { C: 55, R: 35, E: 10 } : { C: 40, R: 40, E: 20 };
+  if (favored) {
+    weights.C -= 15;
+    weights.R += 10;
+    weights.E += 5;
+  }
+
+  function pick<T>(candidates: readonly T[], weight: (value: T) => number): T {
+    let ticket = random.next() * candidates.reduce((sum, value) => sum + weight(value), 0);
+    return candidates.find(value => (ticket -= weight(value)) < 0)!;
+  }
 
   function choose(candidates: AbilityId[], weight: (id: AbilityId) => number = () => 1) {
     if (!candidates.length) return;
-    let ticket = random.next() * candidates.reduce((sum, id) => sum + weight(id), 0);
-    const id = candidates.find(id => (ticket -= weight(id)) < 0)!;
+    const id = pick(candidates, weight);
     choices.push(id);
     pool.splice(pool.indexOf(id), 1);
   }
 
+  function chooseNew(candidates: AbilityId[], weight?: (id: AbilityId) => number) {
+    if (!candidates.length) return;
+    const elevated = candidates.filter(id => rarityOf(id) !== 'C');
+    const eligible = favored && !choices.slice(strengthened).some(id => rarityOf(id) !== 'C') && elevated.length
+      ? elevated : candidates;
+    const available = rarities.filter(rarity => eligible.some(id => rarityOf(id) === rarity));
+    const rarity = pick(available, value => weights[value]);
+    choose(eligible.filter(id => rarityOf(id) === rarity), weight);
+  }
+
   choose(pool.filter(id => levels[id]));
-  const related = pool.filter(id => !levels[id] && relevance(id) > 0);
-  choose(related.length ? related : pool.filter(id => !levels[id]), id => 1 + relevance(id));
-  choose(pool.filter(id => !levels[id]));
+  const strengthened = choices.length;
+  const newAbilities = pool.filter(id => !levels[id]);
+  const related = newAbilities.filter(id => relevance(id) > 0);
+  chooseNew(related.length ? related : newAbilities, id => 1 + relevance(id));
+  chooseNew(pool.filter(id => !levels[id]));
   while (choices.length < 3 && pool.length) choose(pool);
   return { choices, seed: random.state };
 }
@@ -73,4 +101,30 @@ export function emergencyCells(board: Board, index: number, level: number) {
   const adjacent = [index - 8, col > 0 ? index - 1 : -1, col < 7 ? index + 1 : -1, index + 8];
   const second = adjacent.find(cell => board[cell] === 1);
   return second === undefined ? [index] : [index, second];
+}
+
+export function lastStand(board: Board, level: number) {
+  const cells = board.slice();
+  let removed = 0;
+  function clearMostOccupied(lines: readonly number[][]) {
+    let best: number[] = [];
+    let count = 0;
+    for (const line of lines) {
+      const occupied = line.filter(index => cells[index] === 1);
+      if (occupied.length > count) {
+        best = occupied;
+        count = occupied.length;
+      }
+    }
+    for (const index of best) cells[index] = 0;
+    removed += best.length;
+  }
+
+  const rows = Array.from({ length: 8 }, (_, row) => Array.from({ length: 8 }, (_, col) => row * 8 + col));
+  for (let index = 0; index < level; index++) clearMostOccupied(rows);
+  if (level === 3) {
+    const columns = Array.from({ length: 8 }, (_, col) => rows.map(row => row[col]));
+    clearMostOccupied(columns);
+  }
+  return { board: cells, removed };
 }

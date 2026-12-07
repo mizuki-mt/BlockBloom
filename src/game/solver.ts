@@ -43,11 +43,11 @@ export function replayWitness(board: Board, steps: readonly WitnessStep[], chain
   return current;
 }
 
-export function generateSet(board: Board, count: number, stage: number, seed: number, bonuses: { smallWeight?: number; chainLevel?: number } = {}) {
+export function generateSet(board: Board, count: number, stage: number, seed: number, bonuses: { smallWeight?: number; largeWeight?: number; chainLevel?: number } = {}) {
   const random = randomStream(seed);
   const initial = occupancy(board);
   const weights = { small: (stage <= 3 ? 30 : stage <= 7 ? 25 : 20) + (bonuses.smallWeight ?? 0), medium: 55,
-    large: stage <= 3 ? 15 : stage <= 7 ? 20 : 25 };
+    large: (stage <= 3 ? 15 : stage <= 7 ? 20 : 25) + (bonuses.largeWeight ?? 0) };
 
   // Each generated step follows a legal move. Verify the witness separately
   // against the array board before exposing any of the candidate pieces.

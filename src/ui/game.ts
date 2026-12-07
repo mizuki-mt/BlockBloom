@@ -1,4 +1,5 @@
-import { abilities, abilityDescription, abilityIds, type ActiveId } from '../content/abilities';
+import { abilities, abilityDescription, abilityIds, rarityOf, type ActiveId } from '../content/abilities';
+import { characterIds, characters, type CharacterId } from '../content/characters';
 import { ruleNames, stages } from '../content/stages';
 import type { Shape } from '../content/shapes';
 import { placeOnBoard } from '../game/board';
@@ -39,6 +40,15 @@ export function mount(document: Document) {
   const cancel = get<HTMLButtonElement>(document, '#cancel-ability');
   const instructions = get<HTMLElement>(document, '#active-instructions');
   const restart = get<HTMLButtonElement>(document, '#restart');
+  const characterSelect = get<HTMLSelectElement>(document, '#character');
+  for (const id of characterIds) {
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = characters[id].name;
+    characterSelect.append(option);
+  }
+  const profile = get<HTMLElement>(document, '#character-abilities');
+  const innate = get<HTMLElement>(document, '#innate-ability');
   const progress = get<HTMLProgressElement>(document, '#goal');
   const tray = get<HTMLElement>(document, '#tray');
   const stage = get<HTMLElement>(document, '#stage');
@@ -181,6 +191,9 @@ export function mount(document: Document) {
       const shown = effect?.kind === 'OP01' ? effect.shape : piece;
       button.replaceChildren(shown ? previewIcon(document, shown) : '使用済み');
     }
+    const character = characters[state.character];
+    profile.textContent = `${character.name}の能力`;
+    innate.textContent = `固有能力 · ${character.innate}`;
     loadout.replaceChildren();
     for (const id of abilityIds) {
       const level = state.levels[id];
@@ -195,7 +208,7 @@ export function mount(document: Document) {
       const button = document.createElement('button');
       button.type = 'button';
       const level = (state.levels[id] ?? 0) + 1;
-      button.textContent = `${abilities[id].name} Lv.${level} · ${abilityDescription(id, level)}`;
+      button.textContent = `${abilities[id].name} Lv.${level} · ${rarityOf(id)} · ${abilityDescription(id, level)}`;
       button.addEventListener('click', () => {
         state = selectReward(state, id);
         render();
@@ -234,7 +247,7 @@ export function mount(document: Document) {
     if (state.phase === 'rescue' && activeMode === null) {
       const finish = document.createElement('button');
       finish.type = 'button';
-      finish.textContent = '救済せず終了';
+      finish.textContent = state.automatic.redraw || state.automatic.stand ? '自動救済へ進む' : '救済せず終了';
       finish.addEventListener('click', () => {
         state = declineRescue(state);
         render();
@@ -257,15 +270,20 @@ export function mount(document: Document) {
     const total = (state.banked + state.score).toLocaleString('ja-JP');
     const messages = {
       reward: 'ステージクリア。報酬を1つ選んでください。',
-      rescue: '置けるピースがありません。能力を使うか、ランを終了してください。',
+      rescue: '置けるピースがありません。使える手動能力を選んでください。',
       'stage-clear': 'ステージクリア。次のステージへ進めます。',
       won: `全ステージクリア。累計 ${total}点。`,
       lost: state.handsLeft === 0 ? `手数を使い切りました。累計 ${total}点。`
         : `置けるピースがありません。累計 ${total}点。`,
       unproved: '解法を確認できるセットを生成できませんでした。最初から再試行できます。',
     };
-    status.textContent = state.phase === 'playing' ? (state.last ?
-      `配置 +${state.last.placedPoints} ／ ${state.last.lines}ライン消去 +${state.last.linePoints}${state.last.extra ? ` ／ 追加消去 ${state.last.extra}マス` : ''}` : '')
+    const last = state.last;
+    const additions = last?.extra ? ` ／ 追加消去 ${last.extra}マス` : '';
+    const fixed = last?.fixedPoints ? ` ／ 固定加点 +${last.fixedPoints}` : '';
+    const rescue = state.lastRescue === 'redraw' ? 'リカバリーで残りピースを再抽選しました。'
+      : state.lastRescue === 'stand' ? 'ラストスタンドで盤面を消去しました。' : '';
+    status.textContent = state.phase === 'playing' ? (rescue || (last ?
+      `配置 +${last.placedPoints} ／ ${last.lines}ライン消去 +${last.linePoints}${additions}${fixed}` : ''))
       : messages[state.phase];
     paint();
   }
@@ -284,7 +302,7 @@ export function mount(document: Document) {
     activeControls.querySelector<HTMLButtonElement>(`[data-active="${mode}"]`)?.focus();
   });
   restart.addEventListener('click', () => {
-    state = startRun(randomSeed());
+    state = startRun(randomSeed(), characterSelect.value as CharacterId);
     selected = hover = null;
     activeMode = activeTarget = null;
     render();
