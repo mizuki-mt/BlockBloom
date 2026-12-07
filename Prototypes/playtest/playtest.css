@@ -1,0 +1,55 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #e9f7ec;
+  background: #101e1b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100%, 33rem); padding: 1rem; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+h1 { margin: 0; font-size: clamp(1.4rem, 7vw, 2.3rem); }
+h2 { font-size: 1.15rem; }
+p { line-height: 1.5; margin: 0.65rem 0; }
+button {
+  color: inherit;
+  background: #25453c;
+  border: 1px solid #648c7d;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid #ffdc80; outline-offset: 2px; z-index: 1; }
+#progress { margin: 0.8rem 0; font-variant-numeric: tabular-nums; }
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border-radius: 0.5rem;
+  background: #091411;
+}
+#board button { aspect-ratio: 1; padding: 0; border-radius: 0.2rem; background: #203831; border-color: #38594d; }
+#board button:hover:not(:disabled) { border-color: #ffdc80; }
+#board .filled { background: #8fd6a8; border-color: #acffca; }
+#pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+#pieces button { display: grid; place-items: center; min-height: 5.5rem; padding: 0.2rem; }
+#pieces button:disabled { opacity: 0.65; }
+#pieces button[aria-pressed="true"] { border-color: #ffdc80; }
+.piece { display: grid; grid-auto-columns: clamp(0.6rem, 2.7vw, 0.9rem); grid-auto-rows: clamp(0.6rem, 2.7vw, 0.9rem); gap: 2px; }
+.piece span { border-radius: 2px; background: #8fd6a8; }
+#choices { display: grid; gap: 0.4rem; }
+#choices button { text-align: left; }
+#choices strong { display: block; }
+#ability { color: #b6e4ce; }
+
+#pieces button { touch-action: none; user-select: none; }
+#board .preview { background: #639f7c; }
+#board .invalid { background: #a84f53; }
+#board .active-target { outline: 2px solid #ffdc80; outline-offset: -2px; }
+#active { margin-block: 0.75rem; }
+summary { cursor: pointer; }
+details { margin-block: 0.75rem; }
+select { max-width: 100%; padding: 0.35rem; font: inherit; }

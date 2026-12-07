@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Bloom | プレイ試作</title>
+  <link rel="stylesheet" href="playtest.css">
+  <script type="module" src="playtest.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Block Bloom</h1>
+      <button id="restart" type="button">最初から</button>
+    </header>
+    <div id="progress" aria-live="polite"></div>
+    <div id="board" aria-label="8×8の盤面"></div>
+    <section id="play" aria-label="配置">
+      <p>ピースをドラッグするか、ピースを選んで盤面の配置位置を押してください。</p>
+      <div id="pieces" aria-label="提示ピース"></div>
+    </section>
+    <section id="active" hidden aria-label="アクティブ能力">
+      <button id="aim" type="button"></button>
+      <button id="confirm" type="button" hidden>確定</button>
+      <button id="cancel" type="button" hidden>取消</button>
+      <p id="target"></p>
+    </section>
+    <p id="feedback" aria-live="polite"></p>
+    <section id="reward" hidden aria-labelledby="reward-heading">
+      <h2 id="reward-heading">ステージ1クリア。報酬を1つ選択</h2>
+      <div id="choices"></div>
+    </section>
+    <p id="ability"></p>
+    <p id="storage" role="status"></p>
+    <details>
+      <summary>プレイ記録</summary>
+      <div id="stats"></div>
+    </details>
+    <label for="profile">次回の報酬セット</label>
+    <select id="profile">
+      <option value="scoring">得点・抽選</option>
+      <option value="clearing">追加消去・救済</option>
+      <option value="control">回転・救済</option>
+    </select>
+  </main>
+</body>
+</html>
