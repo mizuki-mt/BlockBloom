@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Bloom</title>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <h1>Block Bloom</h1>
+      <button id="restart" type="button">最初から</button>
+    </header>
+    <section aria-label="進行状況">
+      <p id="stage"></p>
+      <div class="score"><strong id="score"></strong><span id="combo"></span></div>
+      <progress id="goal" aria-label="目標得点までの進捗"></progress>
+    </section>
+    <div class="board">
+      <canvas aria-hidden="true"></canvas>
+      <div id="cells" aria-label="8×8の盤面"></div>
+    </div>
+    <section id="tray" aria-label="提示ピース">
+      <p>ピースを選び、盤面で配置する位置を押してください。</p>
+      <div id="slots"></div>
+    </section>
+    <p id="status" role="status"></p>
+    <div id="routes" aria-label="次のステージ"></div>
+  </main>
+</body>
+</html>
