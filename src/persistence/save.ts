@@ -13,7 +13,7 @@ export interface Profile {
   checkpoint: number;
   resultSaved: boolean;
   reducedMotion: boolean;
-  history: { character: CharacterId; stage: number; score: number; won: boolean }[];
+  history: { character: CharacterId; stage: number; score: number; won: boolean; elapsedMs?: number }[];
 }
 export const newProfile = (): Profile => ({ revision: 0, highest: 0, unlocked: [], large: 0,
   checkpoint: 0, resultSaved: false, reducedMotion: false, history: [] });
@@ -23,7 +23,7 @@ function pack(state: Omit<Run, 'undo'>): Frame {
 }
 function unpack(frame: Frame): Omit<Run, 'undo'> {
   const phases = ['configure', 'playing', 'reward', 'stage-clear', 'rescue', 'won', 'lost', 'unproved'];
-  if (!frame || !characterIds.includes(frame.character) || !phases.includes(frame.phase) ||
+  if (!frame || (frame.elapsedMs !== undefined && (!Number.isSafeInteger(frame.elapsedMs) || frame.elapsedMs < 0)) || !characterIds.includes(frame.character) || !phases.includes(frame.phase) ||
       !['normal', 'obstacles', 'limited', 'combo'].includes(frame.rule) ||
       !Array.isArray(frame.board) || frame.board.length !== 64 || frame.board.some(cell => ![0, 1, 2].includes(cell)) ||
       !Array.isArray(frame.pieces) || ![0, 3].includes(frame.pieces.length) ||
@@ -44,7 +44,7 @@ function unpack(frame: Frame): Omit<Run, 'undo'> {
     if (!piece) throw new Error('保存データに不明なピースがあります。');
     return piece;
   });
-  return { ...frame, pieces };
+  return { ...frame, elapsedMs: frame.elapsedMs ?? 0, pieces };
 }
 
 export function checkpoint(profile: Profile, run: Run): Profile {
@@ -62,7 +62,7 @@ export function checkpoint(profile: Profile, run: Run): Profile {
     next.resultSaved = true;
     if (run.phase === 'won') next.highest = Math.max(profile.highest, Math.min(3, run.difficulty + 1));
     next.history = [{ character: run.character, stage: run.stage, score: run.banked + run.score,
-      won: run.phase === 'won' }, ...profile.history].slice(0, 50);
+      won: run.phase === 'won', elapsedMs: run.elapsedMs }, ...profile.history].slice(0, 50);
   }
   return next;
 }

@@ -103,9 +103,22 @@ export function mount(document: Document) {
     });
   }
 
-  function update(next: typeof state) {
+  let clock: number | null = null;
+  const clockActive = () => !document.hidden && !pause.open && !saveFailed &&
+    !['won', 'lost', 'unproved'].includes(state.phase);
+
+  function takeElapsed() {
+    const now = performance.now();
+    const elapsed = clock === null ? 0 : Math.max(0, Math.round(now - clock));
+    clock = clockActive() ? now : null;
+    return elapsed;
+  }
+
+  function update(next: typeof state, newRun = false) {
     if (saveFailed || next === state) return;
-    state = next;
+    const elapsed = takeElapsed();
+    state = newRun ? next : { ...next, elapsedMs: state.elapsedMs + elapsed };
+    clock = clockActive() ? clock ?? performance.now() : null;
     progressData = checkpoint(progressData, state);
     availableDifficulty(progressData.highest);
     persist();
@@ -440,7 +453,7 @@ export function mount(document: Document) {
     history.replaceChildren();
     for (const result of progressData.history) {
       const item = document.createElement('li');
-      item.textContent = `${characters[result.character].name} · ステージ${result.stage} · ${result.score}点${result.won ? ' · クリア' : ''}`;
+      item.textContent = `${characters[result.character].name} · ステージ${result.stage} · ${result.score}点${result.won ? ' · クリア' : ''}${result.elapsedMs === undefined ? '' : ` · ${Math.floor(result.elapsedMs / 1000)}秒`}`;
       history.append(item);
     }
     paint();
@@ -467,14 +480,25 @@ export function mount(document: Document) {
     if (state.phase !== 'won' && state.phase !== 'lost' && (state.score || state.stage > 1) &&
       !window.confirm('現在のランを終了して、最初から始めますか？')) return;
     progressData = { ...progressData, checkpoint: 0, resultSaved: false };
-    update(startRun(randomSeed(), characterSelect.value as CharacterId, Number(difficultySelect.value), progressData.unlocked));
+    update(startRun(randomSeed(), characterSelect.value as CharacterId, Number(difficultySelect.value), progressData.unlocked), true);
     selected = hover = null;
     activeMode = activeTarget = null;
     render();
   });
   new ResizeObserver(paint).observe(canvas);
   window.addEventListener('resize', () => { cancelDrag(); paint(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelDrag(); });
+  function saveElapsed() {
+    const elapsed = takeElapsed();
+    if (!elapsed || saveFailed || !['playing', 'configure', 'reward', 'stage-clear', 'rescue'].includes(state.phase)) return;
+    state = { ...state, elapsedMs: state.elapsedMs + elapsed };
+    // An untouched launch must not claim the shared save slot.
+    if (progressData.revision > 0 || state.stage > 1 || state.score > 0) persist();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelDrag();
+    saveElapsed();
+  });
+  pause.addEventListener('close', () => { takeElapsed(); });
   retry.addEventListener('click', () => {
     saveFailed = false;
     retry.hidden = saveStatus.hidden = true;
@@ -486,6 +510,7 @@ export function mount(document: Document) {
     activeMode = activeTarget = null;
     render();
     pause.showModal();
+    saveElapsed();
   });
   motion.addEventListener('change', () => {
     progressData = { ...progressData, reducedMotion: motion.checked };
@@ -508,6 +533,7 @@ export function mount(document: Document) {
     } finally {
       motion.checked = progressData.reducedMotion;
       availableDifficulty(progressData.highest);
+      clock = clockActive() ? performance.now() : null;
       main.inert = false;
       render();
     }

@@ -15,6 +15,7 @@ type Phase = 'configure' | 'playing' | 'reward' | 'stage-clear' | 'rescue' | 'wo
 export interface Run {
   readonly character: CharacterId;
   readonly difficulty: number;
+  readonly elapsedMs: number;
   readonly unlocked: readonly AbilityId[];
   readonly linesTotal: number;
   readonly clearedCross: boolean;
@@ -194,7 +195,7 @@ function refill(state: Run): Run {
 }
 
 function openStage(stage: number, rule: Rule, seed: number, rewardSeed: number, banked: number,
-  levels: Levels, character: CharacterId, carry: Pick<Run, 'difficulty' | 'unlocked' | 'clearedCross' | 'emptyClear' | 'peakCombo' | 'largePlaced' | 'activeUsed' | 'stageFive'>): Run {
+  levels: Levels, character: CharacterId, carry: Pick<Run, 'difficulty' | 'elapsedMs' | 'unlocked' | 'clearedCross' | 'emptyClear' | 'peakCombo' | 'largePlaced' | 'activeUsed' | 'stageFive'>): Run {
   const board = Array<Cell>(64).fill(0);
   for (const [x, y] of obstaclesFor(stage, rule)) board[y * 8 + x] = 2;
   const state: Run = {
@@ -218,7 +219,7 @@ export function startRun(seed: number, character: CharacterId = 'CH01', difficul
   const rewards = randomStream(seed ^ 0xa5a5a5a5);
   rewards.next();
   return openStage(1, 'normal', seed, rewards.state, 0, { [characters[character].initial]: 1 }, character, {
-    difficulty, unlocked, clearedCross: false, emptyClear: false, peakCombo: 0, largePlaced: 0, activeUsed: 0, stageFive: false,
+    difficulty, elapsedMs: 0, unlocked, clearedCross: false, emptyClear: false, peakCombo: 0, largePlaced: 0, activeUsed: 0, stageFive: false,
   });
 }
 
@@ -261,7 +262,7 @@ export function useActive(state: Run, kind: ActiveId, target: number): Run {
   const next: Run = { ...applyEffect(state, effect), phase: 'playing', undo: null,
     operationPending: Boolean(state.levels.OP02) || state.operationPending, lastRescue: null,
     rewindPending: effect.kind === 'SV04' ? state.levels.SV04 === 3 : state.rewindPending,
-    redrawLocked: false, activeUsed: state.activeUsed + 1,
+    redrawLocked: false, activeUsed: state.activeUsed + 1, elapsedMs: state.elapsedMs,
     varietyEligible: effect.kind !== 'SV04' && effect.kind !== 'OP03' && effect.kind !== 'iris' &&
       effect.kind !== 'OP04' && state.varietyEligible,
     active: { ...active, [kind]: (active[kind] ?? 0) - Number(!free), freeRotate: active.freeRotate && !free } };
