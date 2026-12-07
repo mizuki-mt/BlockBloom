@@ -46,7 +46,11 @@ export function mount(document: Document) {
     const button = document.createElement('button');
     button.type = 'button';
     button.addEventListener('pointerenter', () => { hover = index; paint(); });
-    button.addEventListener('focus', () => { hover = index; paint(); });
+    button.addEventListener('focus', () => {
+      if (!button.matches(':focus-visible')) return;
+      hover = index;
+      paint();
+    });
     button.addEventListener('click', () => {
       if (selected === null) return;
       const next = place(state, selected, index % 8, Math.floor(index / 8));
@@ -72,12 +76,14 @@ export function mount(document: Document) {
   const pieceButtons = Array.from({ length: 3 }, (_, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
       selected = index;
       for (const [slot, element] of pieceButtons.entries()) {
         element.setAttribute('aria-pressed', String(slot === index));
       }
-      cells.find((_, cell) => !state.board[cell])?.focus({ preventScroll: true });
+      if (event.detail === 0) {
+        cells.find((_, cell) => !state.board[cell])?.focus({ preventScroll: true });
+      }
       paint();
     });
     slots.append(button);
