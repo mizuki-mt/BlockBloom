@@ -32,8 +32,7 @@ jobs:
       - if: runner.os == 'Windows'
         run: npx --no-install playwright install chromium firefox webkit
       - run: npm run verify:harness
-      - run: npm test
-      - run: npx --no-install playwright test Tests/game
+      - run: node Tools/verify.mjs product
       - name: Package the local playtest
         if: runner.os == 'Linux'
         run: |

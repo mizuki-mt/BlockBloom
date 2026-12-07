@@ -98,7 +98,7 @@ export async function openSave() {
         const request = store.get('current');
         const revision = profile.revision + 1;
         request.onsuccess = () => {
-          if (request.result && (request.result.version !== 1 || request.result.profile?.revision !== profile.revision)) {
+          if (request.result ? request.result.version !== 1 || request.result.profile?.revision !== profile.revision : profile.revision !== 0) {
             reject(new Error('別タブで更新されました。再読み込みしてください。'));
             tx.abort();
             return;

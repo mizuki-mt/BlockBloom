@@ -58,3 +58,18 @@ test('commits unlocks and records a result once, after a stage checkpoint', () =
   expect(checkpoint(result, won)).toBe(result);
   expect(startRun(5, 'CH01', 1).goal).toBe(1200);
 });
+
+test('failed held-piece reroll keeps the tray and charge, and locks the same state', () => {
+  const board = Array.from({ length: 64 }, (_, index): 0 | 1 =>
+    (index + Math.floor(index / 8)) % 2 ? 1 : 0);
+  const big = shapes.find(piece => piece.family === 'square')!;
+  const before = { ...startRun(5), board, levels: { OP03: 3 }, pieces: [big, shapes[0], null],
+    active: { OP03: 3, freeRotate: false } };
+  const failed = useActive(before, 'OP03', 0);
+  expect(failed.pieces).toBe(before.pieces);
+  expect(failed.active.OP03).toBe(3);
+  expect(failed.seed).not.toBe(before.seed);
+  expect(failed.redrawLocked).toBe(true);
+  expect(useActive(failed, 'OP03', 0)).toBe(failed);
+  expect(place(failed, 1, 0, 0).redrawLocked).toBe(false);
+});

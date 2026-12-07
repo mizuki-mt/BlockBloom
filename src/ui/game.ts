@@ -448,9 +448,12 @@ export function mount(document: Document) {
 
   confirm.addEventListener('click', () => {
     if (activeMode === null || activeTarget === null) return;
-    update(useActive(state, activeMode, activeTarget));
+    const next = useActive(state, activeMode, activeTarget);
+    const failedDraw = !state.redrawLocked && next.redrawLocked;
+    update(next);
     activeMode = activeTarget = null;
     render();
+    if (failedDraw) status.textContent = '再抽選できませんでした。ピースと回数は保持されます。';
     (slots.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? activeControls.querySelector<HTMLButtonElement>('button:not(:disabled)') ?? restart).focus();
   });
   cancel.addEventListener('click', () => {

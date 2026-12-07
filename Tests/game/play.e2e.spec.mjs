@@ -155,3 +155,37 @@ test('restores the board and score after reloading a saved run', async ({ page }
   await expect(page.locator('#score')).toHaveText('20 / 1,000');
   await expect(page.locator('#cells [data-cell="1"]')).toHaveCount(2);
 });
+
+test('a stale tab cannot overwrite a saved placement', async ({ page, context }) => {
+  const stale = await context.newPage();
+  try {
+    await stale.addInitScript(() => {
+      crypto.getRandomValues = array => { array[0] = 5; return array; };
+    });
+    await stale.goto(url);
+    await expect(stale.locator('#slots button')).toHaveCount(3);
+    await page.locator('#slots button').first().click();
+    await page.locator('#cells button').first().click();
+    await expect(page.locator('#score')).toHaveText('20 / 1,000');
+    await page.waitForFunction(async () => new Promise(resolve => {
+      const request = indexedDB.open('block-bloom', 1);
+      request.onsuccess = () => {
+        const db = request.result;
+        const read = db.transaction('save').objectStore('save').get('current');
+        read.onsuccess = () => { db.close(); resolve(read.result?.run.score === 20); };
+        read.onerror = () => { db.close(); resolve(false); };
+      };
+      request.onerror = () => resolve(false);
+    }), undefined, { polling: 100 });
+
+    await stale.locator('#slots button').first().click();
+    await stale.locator('#cells button').nth(8).click();
+    await expect(stale.locator('#save-status')).toContainText('別タブで更新');
+    await stale.reload();
+    await expect(stale.locator('#cells [data-cell="1"]')).toHaveCount(2);
+    await expect(stale.locator('#cells button').first()).toHaveAttribute('data-cell', '1');
+    await expect(stale.locator('#cells button').nth(8)).toHaveAttribute('data-cell', '0');
+  } finally {
+    await stale.close();
+  }
+});

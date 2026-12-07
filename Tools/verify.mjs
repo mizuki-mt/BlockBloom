@@ -70,9 +70,29 @@ function harness() {
   }
 }
 
-if (process.argv.length !== 3 || process.argv[2] !== 'harness') {
-  console.error('Usage: node Tools/verify.mjs harness');
+function product() {
+  const scratch = mkdtempSync(join(tmpdir(), 'blockbloom-product-check-'));
+  try {
+    const env = { ...process.env, BLOCK_BLOOM_TEST_OUTPUT: join(scratch, 'results') };
+    delete env.BLOCK_BLOOM_EXPECT_FAILURE;
+    const cases = [
+      { name: 'TypeScript checks product', args: ['node_modules/typescript/bin/tsc', '--noEmit'], expected: 0 },
+      { name: 'Vitest runs product tests', args: ['node_modules/vitest/vitest.mjs', 'run', 'Tests/game'], expected: 0, marker: /Tests\s+\d+ passed/ },
+      { name: 'Vite builds product', args: ['node_modules/vite/bin/vite.js', 'build', '--outDir', join(scratch, 'dist'), '--emptyOutDir'], expected: 0 },
+      { name: 'Playwright verifies product', args: ['node_modules/@playwright/test/cli.js', 'test', 'Tests/game'], expected: 0, marker: /\d+ passed/, timeoutMs: 75_000 },
+    ];
+    if (!cases.every(check => run({ env, ...check }))) return 1;
+    console.log(JSON.stringify({ mode: 'product', checks: cases.length, result: 'passed' }));
+    return 0;
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+const mode = process.argv[2];
+if (process.argv.length !== 3 || !['harness', 'product'].includes(mode)) {
+  console.error('Usage: node Tools/verify.mjs harness|product');
   process.exitCode = 2;
 } else {
-  process.exitCode = harness();
+  process.exitCode = mode === 'harness' ? harness() : product();
 }

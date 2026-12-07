@@ -55,7 +55,7 @@ export interface Run {
 type ActiveEffect =
   | { kind: 'OP01' | 'OP04'; slot: number; shape: Shape }
   | { kind: 'SV02' | 'DS04'; cells: number[] }
-  | { kind: 'OP03' | 'iris'; pieces: Run['pieces']; seed: number }
+  | { kind: 'OP03' | 'iris'; pieces: Run['pieces']; seed: number; proved: boolean }
   | { kind: 'SV04'; previous: Omit<Run, 'undo'> };
 
 export const activeIds = [...manualIds, 'iris'] as const;
@@ -103,11 +103,14 @@ export function previewActive(state: Run, kind: ActiveId, target: number): Activ
     const held = target >= 0 ? state.pieces[target] : null;
     if (!pieces.length || (target >= 0 && (kind !== 'OP03' || state.levels.OP03 !== 3 || !held || pieces.length < 2))) return null;
     const result = generateOffer(state, pieces.length, held ?? undefined);
-    if (result.status !== 'proved') return null;
+    if (result.status !== 'proved') {
+      return state.phase === 'rescue' ? null : { kind, pieces: state.pieces, seed: result.seed, proved: false };
+    }
     const offered = result.steps.slice(held ? 1 : 0).map(step => step.shape);
     const replacement = state.pieces.map((piece, slot) => slot === target ? held : piece ? offered.shift()! : null);
-    if (replacement.every((piece, index) => piece === state.pieces[index])) return null;
-    effect = { kind, pieces: replacement, seed: result.seed };
+    const proved = replacement.some((piece, index) => piece !== state.pieces[index]);
+    if (!proved && state.phase === 'rescue') return null;
+    effect = { kind, pieces: replacement, seed: result.seed, proved };
   } else if (kind === 'OP01' || kind === 'OP04') {
     const slot = kind === 'OP04' ? target % 3 : target;
     const original = state.pieces[slot];
@@ -250,6 +253,9 @@ export function declineRescue(state: Run): Run {
 export function useActive(state: Run, kind: ActiveId, target: number): Run {
   const effect = previewActive(state, kind, target);
   if (!effect) return state;
+  if ('proved' in effect && !effect.proved) {
+    return { ...state, seed: effect.seed === state.seed ? (Math.imul(state.seed, 1664525) + 1013904223) >>> 0 : effect.seed, redrawLocked: true };
+  }
   const free = kind === 'OP01' && state.active.freeRotate;
   const active = effect.kind === 'SV04' ? { ...effect.previous.active, SV04: state.active.SV04 } : state.active;
   const next: Run = { ...applyEffect(state, effect), phase: 'playing', undo: null,
