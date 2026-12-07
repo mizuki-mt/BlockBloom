@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s06-c1-review-001",
+  "project_id": "BlockBloom",
+  "stage_id": "S06",
+  "check_id": "S06-C1",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "58aa88e3dcfa15438e0efae431e43f9a424496cc1ed92dbc8918089886f38e69",
+  "check_definition_hash": "f7f1f27b3b89d0d8eddde24bf020e877067addd264893b2be74dff8f985209f0",
+  "framework_version": "1.0.0-rc.1",
+  "method": "review",
+  "status": "passed",
+  "environment": "Codexによる文書・設定・ログレビュー。GitHub Actions Ubuntu・Windowsの結果を照合",
+  "started_at": "2026-12-07T01:58:30.522645+00:00",
+  "ended_at": "2026-12-07T01:58:30.522645+00:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s06-c1-review-001.md",
+      "sha256": "c690d3ff8561cd1b7b13e57c0d134bfb83c3820292e740a6a28e2d475217e2a8"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}
