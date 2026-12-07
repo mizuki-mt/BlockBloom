@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "approval_id": "blockbloom-s05-stage-001",
+  "project_id": "BlockBloom",
+  "kind": "stage",
+  "target_id": "S05",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "14104f812216f184d5f94fbd69c4e4a7b8c339d2aa2c5875a3b62f01102f2da0",
+  "evidence_ids": [
+    "blockbloom-s05-c1-review-001",
+    "blockbloom-s05-c2-review-001"
+  ],
+  "decision": "approved",
+  "human_reference": "本スレッドでdev c721c23のS05基本設計案を提示し、次はレビューと承認と案内した直後の利用者返信「承認します」",
+  "reason": "提示したS05の基本設計案への明示承認。対応する設計レビュー2件を記録した。",
+  "conditions": "追加条件の提示なし。設計書に記載した性能閾値は暫定、素材の使用範囲は後続工程で確認する。",
+  "created_at": "2026-12-07T01:44:35.583663+00:00"
+}

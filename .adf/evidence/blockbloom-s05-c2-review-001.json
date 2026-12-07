@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_id": "blockbloom-s05-c2-review-001",
+  "project_id": "BlockBloom",
+  "stage_id": "S05",
+  "check_id": "S05-C2",
+  "plan_hash": "9a7902a3423211962cfd072b87008d0cfff61ae09be691ac5256eebb605153e2",
+  "snapshot_id": "14104f812216f184d5f94fbd69c4e4a7b8c339d2aa2c5875a3b62f01102f2da0",
+  "check_definition_hash": "5a16fa88cefe3cf67662731c7017fbdd133b8649807ab9588e6d3306898acb54",
+  "framework_version": "1.0.0-rc.1",
+  "method": "review",
+  "status": "passed",
+  "environment": "Codexによる文書レビュー",
+  "started_at": "2026-12-07T01:44:35.583130+00:00",
+  "ended_at": "2026-12-07T01:44:35.583130+00:00",
+  "exit_code": null,
+  "artifacts": [
+    {
+      "path": ".adf/evidence/artifacts/blockbloom-s05-c2-review-001.md",
+      "sha256": "744b42974022ec20d84e7925439eb12a56f8cc77fd9c8d3580a29d3e346b6ae6"
+    }
+  ],
+  "human_reference": null,
+  "reason": null
+}
