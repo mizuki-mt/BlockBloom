@@ -4,13 +4,15 @@
 
 ## 起動
 
-リポジトリルートで静的サーバーを起動する。
+WindowsのPowerShellやmacOS・Linuxのターミナルで、BlockBloomのリポジトリルートから実行する。Node.jsが必要で、npmによるパッケージの追加は不要。
 
 ```sh
-python -m http.server 4176 --bind 127.0.0.1
+node Prototypes/playtest/serve.mjs
 ```
 
-サーバーと同じマシンのブラウザで `http://127.0.0.1:4176/Prototypes/playtest/` を開く。
+表示されたURLを同じマシンのブラウザで開く。既定では `http://127.0.0.1:4176/Prototypes/playtest/` 。終了するにはターミナルで `Ctrl+C` を押す。
+
+以前のPythonサーバーを起動している場合は、いったん停止してから上のコマンドを実行する。ポートを変更する場合は `node Prototypes/playtest/serve.mjs 4177` のように番号を指定できる。ポートを変えると、ブラウザ内の保存データも別になる。HTMLファイルは直接開かず、起動コマンドが表示するHTTP URLを使う。起動サーバーは .mjs にJavaScriptのContent-Typeを設定する。
 
 ## 試遊
 
